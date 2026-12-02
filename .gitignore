@@ -1,0 +1,50 @@
+# Dependencies & virtual environments
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Secrets, local user configs & environment files
+.env
+.env.*
+*.env
+config.json
+secrets.json
+*api_key*
+*apikey*
+*.key
+*.pem
+
+# Local AI model weights & caches
+models/
+*.onnx
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.ckpt
+
+# Test / sample media & temporary outputs
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.webm
+*.wav
+*.mp3
+*.srt
+*.ass
+*.log
+temp/
+tmp/
+dist/
+out/
+
+# OS & legacy launcher artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+SubVietStudio.bat
+SubVietStudio.vbs

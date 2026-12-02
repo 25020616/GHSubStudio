@@ -1,0 +1,28 @@
+{
+  "name": "ghsub-studio",
+  "version": "2.0.0",
+  "description": "GHSub Studio — Windows Desktop AI Video Localization, Hardsub & Auto Watermark Removal (ZuuSub), and Cross-Lingual Voice Cloning Studio.",
+  "author": "Nguyễn Gia Huy (25020616)",
+  "license": "MIT",
+  "homepage": "https://ghsubstudio.giahuydevtrai.online",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/25020616/GHSubStudio.git"
+  },
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test:pipeline": "node scripts/smoke-test.js"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "ffprobe-static": "^3.1.0"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0"
+  },
+  "allowScripts": {
+    "electron@35.7.5": true,
+    "ffmpeg-static@5.3.0": true
+  }
+}
