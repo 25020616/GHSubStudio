@@ -1,31 +1,30 @@
 <!doctype html>
-<html lang="vi" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0a0e18" />
   <meta name="color-scheme" content="dark light" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>GHSub Studio — Dịch, Xóa Sub, Watermark &amp; Lồng Tiếng AI</title>
-  <meta name="description" content="GHSub Studio của Nguyễn Gia Huy: Ứng dụng Windows mã nguồn mở tự xóa hardsub (LaMa AI), tự quét xóa Watermark &amp; gắn ZuuSub, dịch Việt/Anh (Offline, Groq Free, Gemini 3.x) và Clone giọng trên GPU RTX." />
+  <title>GHSub Studio — AI Video Localization, Watermark Removal &amp; Voice Cloning</title>
+  <meta name="description" content="Open-source Windows desktop studio by Nguyễn Gia Huy for LaMa AI hardsub removal, offline 4-corner watermark detection &amp; ZuuSub swap, 3 AI Modes (Offline, Groq Free, Gemini 3.x), and RTX Voice Cloning." />
   <link rel="canonical" href="https://ghsubstudio.giahuydevtrai.online/" />
-  <link rel="alternate" hreflang="vi" href="https://ghsubstudio.giahuydevtrai.online/" />
-  <link rel="alternate" hreflang="en" href="https://ghsubstudio.giahuydevtrai.online/en.html" />
+  <link rel="alternate" hreflang="vi" href="https://ghsubstudio.giahuydevtrai.online/vi.html" />
+  <link rel="alternate" hreflang="en" href="https://ghsubstudio.giahuydevtrai.online/" />
   <link rel="alternate" hreflang="x-default" href="https://ghsubstudio.giahuydevtrai.online/" />
   <meta property="og:title" content="GHSub Studio · AI Video Localization &amp; Voice Cloning" />
-  <meta property="og:description" content="Xóa Hardsub bằng LaMa AI, tự quét Watermark → ZuuSub, dịch ngữ cảnh 3 Mode AI và Clone giọng gốc miễn phí trên GPU RTX." />
+  <meta property="og:description" content="Remove hardsubs with LaMa AI, auto-detect watermarks → ZuuSub, translate across 3 AI Modes, and clone speaker voices locally on RTX GPUs." />
   <meta property="og:type" content="website" />
-  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://ghsubstudio.giahuydevtrai.online/" />
-  <meta property="og:image" content="https://ghsubstudio.giahuydevtrai.online/assets/ghsub-studio-preview.png" />
+  <meta property="og:image" content="https://ghsubstudio.giahuydevtrai.online/assets/ghsub-studio-preview.png?v=2.1" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css?v=2.0" />
   <script src="app.js?v=2.0" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Chuyển đến nội dung chính</a>
+  <a class="skip" href="#main">Skip to main content</a>
 
-  <!-- Inline Lucide-matched SVG Icon Sprite -->
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m5 7 5 5-5 5m8 0h6"/></symbol>
     <symbol id="i-code" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4m8.5-12-5 16"/></symbol>
@@ -57,11 +56,10 @@
     <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
   </svg>
 
-  <!-- Floating Sticky Glass Chrome Header (Matched 1:1 to giahuydevtrai.online) -->
   <header class="chrome">
     <div class="chrome-top">
       <div class="chrome-identity">
-        <a href="#overview" class="brand" aria-label="GHSub Studio, trang chủ">
+        <a href="#overview" class="brand" aria-label="GHSub Studio, home">
           <span class="brand-mark"><svg class="icon"><use href="#i-terminal"/></svg></span>
           <span>GHSub <i>Studio</i></span>
         </a>
@@ -72,99 +70,97 @@
             <svg class="icon" style="width:13px;height:13px"><use href="#i-chevron-down"/></svg>
           </button>
           <div class="popover" id="workspace-popover" role="group" aria-label="Workspace" hidden>
-            <a class="button button-quiet" href="https://giahuydevtrai.online/"><svg class="icon"><use href="#i-home"/></svg> Portfolio Gia Huy <svg class="icon" style="width:13px;height:13px;margin-left:auto"><use href="#i-arrow-up-right"/></svg></a>
-            <a class="button button-quiet" href="https://giahuydevtrai.online/#projects"><svg class="icon"><use href="#i-folder"/></svg> Tất cả dự án (#01–#06)</a>
+            <a class="button button-quiet" href="https://giahuydevtrai.online/"><svg class="icon"><use href="#i-home"/></svg> Gia Huy Portfolio <svg class="icon" style="width:13px;height:13px;margin-left:auto"><use href="#i-arrow-up-right"/></svg></a>
+            <a class="button button-quiet" href="https://giahuydevtrai.online/#projects"><svg class="icon"><use href="#i-folder"/></svg> All projects (#01–#06)</a>
             <a class="button button-quiet" href="https://aurawallpaper.giahuydevtrai.online/"><svg class="icon"><use href="#i-monitor"/></svg> AuraWall <svg class="icon" style="width:13px;height:13px;margin-left:auto"><use href="#i-arrow-up-right"/></svg></a>
             <a class="button button-quiet" href="https://giahuydevtrai.online/ai-session-radar/"><svg class="icon"><use href="#i-sparkles"/></svg> AI Session Radar <svg class="icon" style="width:13px;height:13px;margin-left:auto"><use href="#i-arrow-up-right"/></svg></a>
             <a class="button button-quiet" href="https://codexpresence.giahuydevtrai.online/"><svg class="icon"><use href="#i-terminal"/></svg> Codex Presence <svg class="icon" style="width:13px;height:13px;margin-left:auto"><use href="#i-arrow-up-right"/></svg></a>
             <a class="button button-quiet" href="https://healthycalculator.giahuydevtrai.online/"><svg class="icon"><use href="#i-layers"/></svg> HealthyCalculator <svg class="icon" style="width:13px;height:13px;margin-left:auto"><use href="#i-arrow-up-right"/></svg></a>
-            <button type="button" class="button button-quiet" data-toggle-theme><svg class="icon"><use href="#i-sun"/></svg> <span data-toggle-theme-label>Chuyển giao diện sáng</span></button>
-            <button type="button" class="button button-quiet" data-toggle-float><svg class="icon"><use href="#i-pause"/></svg> <span data-toggle-float-label>Tạm dừng hiệu ứng trôi nổi</span></button>
+            <button type="button" class="button button-quiet" data-toggle-theme><svg class="icon"><use href="#i-sun"/></svg> <span data-toggle-theme-label>Switch to light theme</span></button>
+            <button type="button" class="button button-quiet" data-toggle-float><svg class="icon"><use href="#i-pause"/></svg> <span data-toggle-float-label>Pause floating text</span></button>
           </div>
         </div>
       </div>
 
       <div class="chrome-search-wrap">
-        <button type="button" class="button button-quiet chrome-search" data-open-search aria-label="Tìm nhanh trên trang">
+        <button type="button" class="button button-quiet chrome-search" data-open-search aria-label="Search the site">
           <svg class="icon"><use href="#i-search"/></svg>
-          <span>Tìm tính năng, 3 chế độ AI, hướng dẫn cài…</span>
+          <span>Search features, AI modes, setup…</span>
           <kbd>Ctrl K</kbd>
         </button>
       </div>
 
       <div class="chrome-tools">
-        <nav class="lang-pill" aria-label="Ngôn ngữ">
-          <a href="./" hreflang="vi" lang="vi" aria-current="page">VI</a>
-          <a href="en.html" hreflang="en" lang="en">EN</a>
+        <nav class="lang-pill" aria-label="Language">
+          <a href="./" hreflang="en" lang="en" aria-current="page">EN</a>
+          <a href="vi.html" hreflang="vi" lang="vi">VI</a>
         </nav>
-        <a class="button button-quiet header-github" href="https://github.com/25020616/GHSubStudio" target="_blank" rel="noopener noreferrer" aria-label="GHSub Studio trên GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
-        <button type="button" class="button button-secondary share-button" data-copy="__URL__" data-copy-msg="Đã sao chép link GHSub Studio!" aria-label="Chia sẻ">
+        <a class="button button-quiet header-github" href="https://github.com/25020616/GHSubStudio" target="_blank" rel="noopener noreferrer" aria-label="GHSub Studio on GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+        <button type="button" class="button button-secondary share-button" data-copy="__URL__" data-copy-msg="Copied GHSub Studio link!" aria-label="Share">
           <svg class="icon"><use href="#i-share"/></svg>
-          <span>Chia sẻ</span>
+          <span>Share</span>
         </button>
         <div class="menu-anchor mobile-menu">
-          <button type="button" class="button button-icon" data-popover-btn="mobile-popover" aria-expanded="false" aria-controls="mobile-popover" aria-label="Mở menu">
+          <button type="button" class="button button-icon" data-popover-btn="mobile-popover" aria-expanded="false" aria-controls="mobile-popover" aria-label="Open menu">
             <svg class="icon"><use href="#i-menu"/></svg>
           </button>
-          <div class="popover popover-right" id="mobile-popover" role="group" aria-label="Menu di động" hidden>
-            <a class="button button-quiet" href="https://github.com/25020616/GHSubStudio" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-github"/></svg> Mã nguồn GitHub</a>
-            <a class="button button-quiet" href="https://giahuydevtrai.online/"><svg class="icon"><use href="#i-home"/></svg> Portfolio Gia Huy</a>
-            <button type="button" class="button button-quiet" data-toggle-theme><svg class="icon"><use href="#i-sun"/></svg> <span data-toggle-theme-label>Đổi sáng / tối</span></button>
-            <button type="button" class="button button-quiet" data-toggle-float><svg class="icon"><use href="#i-pause"/></svg> <span data-toggle-float-label>Hiệu ứng trôi nổi</span></button>
+          <div class="popover popover-right" id="mobile-popover" role="group" aria-label="Mobile menu" hidden>
+            <a class="button button-quiet" href="https://github.com/25020616/GHSubStudio" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-github"/></svg> GitHub Source</a>
+            <a class="button button-quiet" href="https://giahuydevtrai.online/"><svg class="icon"><use href="#i-home"/></svg> Gia Huy Portfolio</a>
+            <button type="button" class="button button-quiet" data-toggle-theme><svg class="icon"><use href="#i-sun"/></svg> <span data-toggle-theme-label>Light theme</span></button>
+            <button type="button" class="button button-quiet" data-toggle-float><svg class="icon"><use href="#i-pause"/></svg> <span data-toggle-float-label>Pause floating</span></button>
           </div>
         </div>
       </div>
     </div>
 
     <div class="chrome-bottom">
-      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
         <span id="nav-ghost-pill" class="ghost-pill" aria-hidden="true"></span>
         <span id="nav-selected-pill" class="selected-pill" aria-hidden="true"></span>
-        <a href="#overview" aria-current="page"><svg class="icon" style="width:15px;height:15px"><use href="#i-home"/></svg><span>Tổng quan</span></a>
-        <a href="#modes"><svg class="icon" style="width:15px;height:15px"><use href="#i-sparkles"/></svg><span>3 Chế độ AI</span></a>
-        <a href="#features"><svg class="icon" style="width:15px;height:15px"><use href="#i-layers"/></svg><span>Tính năng</span></a>
-        <a href="#setup"><svg class="icon" style="width:15px;height:15px"><use href="#i-book"/></svg><span>Cài đặt</span></a>
-        <a href="#faq"><svg class="icon" style="width:15px;height:15px"><use href="#i-help"/></svg><span>Hỏi đáp</span></a>
+        <a href="#overview" aria-current="page"><svg class="icon" style="width:15px;height:15px"><use href="#i-home"/></svg><span>Overview</span></a>
+        <a href="#modes"><svg class="icon" style="width:15px;height:15px"><use href="#i-sparkles"/></svg><span>3 AI Modes</span></a>
+        <a href="#features"><svg class="icon" style="width:15px;height:15px"><use href="#i-layers"/></svg><span>Features</span></a>
+        <a href="#setup"><svg class="icon" style="width:15px;height:15px"><use href="#i-book"/></svg><span>Setup</span></a>
+        <a href="#faq"><svg class="icon" style="width:15px;height:15px"><use href="#i-help"/></svg><span>FAQ</span></a>
       </nav>
       <a class="workspace-status" href="https://github.com/25020616/GHSubStudio" target="_blank" rel="noopener noreferrer">
-        <span aria-hidden="true"></span> v2.0 · Open Source <svg class="icon" style="width:12px;height:12px"><use href="#i-arrow-up-right"/></svg>
+        <span aria-hidden="true"></span> v2.1 · EN / VI UI <svg class="icon" style="width:12px;height:12px"><use href="#i-arrow-up-right"/></svg>
       </a>
     </div>
   </header>
 
   <main id="main" tabindex="-1" class="app-main">
     <div class="portfolio-view">
-      <!-- Editorial Hero Heading -->
       <header class="page-heading section-anchor reveal in-view" id="overview">
         <div>
           <p class="eyebrow page-eyebrow"><span aria-hidden="true"></span>GHSUB STUDIO / AI VIDEO LOCALIZATION</p>
           <h1>
-            <span>Việt hóa video</span>
-            <em><span class="float-text">trong một chạm?</span></em>
+            <span>Localize videos</span>
+            <em><span class="float-text">in one studio?</span></em>
           </h1>
-          <p class="page-description">Xóa phụ đề in cứng bằng <strong>LaMa AI</strong>, tự quét xóa Watermark &amp; thay thành <strong>ZuuSub</strong>, dịch ý sang ý chuẩn tên riêng (Tiếng Việt / Tiếng Anh) và Clone giọng gốc ngay trên GPU RTX.</p>
+          <p class="page-description">Remove burned-in hardsubs with <strong>LaMa AI</strong>, auto-detect &amp; replace corner watermarks with <strong>ZuuSub</strong>, translate idiomatically into Vietnamese or English, and clone original voices on RTX GPUs.</p>
         </div>
         <div class="toolbar">
           <a class="button button-secondary" href="https://github.com/25020616/GHSubStudio" target="_blank" rel="noopener noreferrer">
-            <svg class="icon"><use href="#i-github"/></svg> Mã nguồn GitHub
+            <svg class="icon"><use href="#i-github"/></svg> GitHub Source
           </a>
           <a class="button button-primary" href="#setup">
-            <svg class="icon"><use href="#i-book"/></svg> Cài đặt cho Windows
+            <svg class="icon"><use href="#i-book"/></svg> Setup for Windows
           </a>
         </div>
       </header>
 
-      <!-- 4-Column Bento Facts Row (Exact giahuydevtrai.online proportions) -->
-      <section class="pv-facts reveal in-view" aria-label="Tổng quan nhanh">
+      <section class="pv-facts reveal in-view" aria-label="At a glance">
         <div class="bento pv-fact pv-fact-primary">
           <a class="button button-quiet pv-fact-link" href="#modes">
             <span class="pv-fact-heading">
               <span class="pv-mark"><svg class="icon"><use href="#i-sparkles"/></svg></span>
-              <span>3 Chế độ AI</span>
+              <span>3 AI Modes</span>
               <span class="pv-corner" aria-hidden="true"><svg class="icon" style="width:15px;height:15px"><use href="#i-arrow-up-right"/></svg></span>
             </span>
             <span class="pv-fact-value">9+ Models</span>
-            <span class="pv-fact-note">Gemini 3.x Failover · Groq Free · Offline 100%</span>
+            <span class="pv-fact-note">Gemini 3.x Failover · Groq Free · 100% Offline</span>
           </a>
         </div>
 
@@ -176,7 +172,7 @@
               <span class="pv-corner" aria-hidden="true"><svg class="icon" style="width:15px;height:15px"><use href="#i-arrow-up-right"/></svg></span>
             </span>
             <span class="pv-fact-value">LaMa · ZuuSub</span>
-            <span class="pv-fact-note">Tự quét 4 góc · Xóa Hardsub GPU DirectML</span>
+            <span class="pv-fact-note">4-Corner Auto Detect · DirectML GPU Inpaint</span>
           </a>
         </div>
 
@@ -188,7 +184,7 @@
               <span class="pv-corner" aria-hidden="true"><svg class="icon" style="width:15px;height:15px"><use href="#i-arrow-up-right"/></svg></span>
             </span>
             <span class="pv-fact-value">RTX · API</span>
-            <span class="pv-fact-note">Seed-VC Local Free · Fish Audio · ElevenLabs</span>
+            <span class="pv-fact-note">Free Local Seed-VC · Fish Audio · ElevenLabs</span>
           </a>
         </div>
 
@@ -196,31 +192,30 @@
           <a class="button button-quiet pv-fact-link" href="https://github.com/25020616/GHSubStudio" target="_blank" rel="noopener noreferrer">
             <span class="pv-fact-heading">
               <span class="pv-mark"><svg class="icon"><use href="#i-shield"/></svg></span>
-              <span>Mã nguồn mở</span>
+              <span>Open Source</span>
               <span class="pv-corner" aria-hidden="true"><svg class="icon" style="width:15px;height:15px"><use href="#i-arrow-up-right"/></svg></span>
             </span>
             <span class="pv-fact-value">MIT · Local</span>
-            <span class="pv-fact-note">API Key lưu 100% cục bộ · 0 máy chủ trung gian</span>
+            <span class="pv-fact-note">API keys stay 100% local · Zero intermediary</span>
           </a>
         </div>
       </section>
 
-      <!-- 1.8fr : 1fr Featured Hero Bento + Quick Command Card -->
       <section class="pv-home-row reveal in-view">
         <div class="bento pv-featured">
           <div class="pv-feature-body">
             <div class="pv-panel-top">
               <span class="pv-index">#01</span>
-              <span class="pv-eyebrow">Giao diện thực tế</span>
+              <span class="pv-eyebrow">Actual app UI</span>
             </div>
             <div class="pv-feature-title">
               <span class="pv-feature-mark"><svg class="icon" style="width:22px;height:22px"><use href="#i-captions"/></svg></span>
               <h2>GHSub <em class="float-text float-secondary">Studio</em></h2>
             </div>
-            <p>Kéo thả video MP4/MKV/MOV — xem trước trực tiếp khung xóa Hardsub, khung Watermark tím với huy hiệu <strong>ZuuSub</strong> và kịch bản song ngữ.</p>
-            <div class="preview-switch" role="tablist" aria-label="Chuyển màn hình xem trước">
-              <button type="button" class="active" data-preview-src="assets/ghsub-studio-preview.png" data-preview-title="GHSub Studio — Không gian làm việc">Workspace</button>
-              <button type="button" data-preview-src="assets/ghsub-studio-welcome.png" data-preview-title="GHSub Studio — Màn hình chào Bento">Welcome</button>
+            <p>Drop in any MP4/MKV/MOV — preview the hardsub removal ROI, violet watermark box with live <strong>ZuuSub</strong> badge, and bilingual script editor in real time.</p>
+            <div class="preview-switch" role="tablist" aria-label="Switch preview screenshot">
+              <button type="button" class="active" data-preview-src="assets/ghsub-studio-preview.png?v=2.1" data-preview-title="GHSub Studio — Studio Workspace">Workspace</button>
+              <button type="button" data-preview-src="assets/ghsub-studio-welcome.png?v=2.1" data-preview-title="GHSub Studio — Welcome Bento">Welcome</button>
             </div>
           </div>
 
@@ -230,10 +225,10 @@
             <span class="floating-sticker s-violet sticker-tl"><span class="s-dot"></span>VFR-Safe · RTX Clone</span>
 
             <div class="pv-image">
-              <button type="button" class="pv-image-frame" data-open-lightbox aria-label="Phóng to ảnh giao diện GHSub Studio">
-                <img id="hero-preview-img" src="assets/ghsub-studio-preview.png" width="1360" height="850" alt="Giao diện GHSub Studio hiển thị trình phát video với khung Watermark tím, huy hiệu ZuuSub, khung xóa hardsub và bảng kịch bản Tiếng Việt" />
+              <button type="button" class="pv-image-frame" data-open-lightbox aria-label="Enlarge GHSub Studio preview">
+                <img id="hero-preview-img" src="assets/ghsub-studio-preview.png?v=2.1" width="1360" height="850" alt="GHSub Studio desktop workspace with corner watermark ROI, live ZuuSub badge, hardsub removal controls, and subtitle editor" />
               </button>
-              <button type="button" class="button button-icon pv-zoom" data-open-lightbox aria-label="Phóng to ảnh" title="Phóng to">
+              <button type="button" class="button button-icon pv-zoom" data-open-lightbox aria-label="Enlarge screenshot" title="Enlarge">
                 <svg class="icon"><use href="#i-zoom"/></svg>
               </button>
             </div>
@@ -243,16 +238,16 @@
         <div class="bento pv-command">
           <div class="pv-panel-top">
             <span class="pv-index">#02</span>
-            <span class="pv-eyebrow">Cài đặt 1 dòng lệnh</span>
+            <span class="pv-eyebrow">1-Line Quick Start</span>
           </div>
           <div class="pv-command-title">
             <svg class="icon" style="width:20px;height:20px"><use href="#i-terminal"/></svg>
             <h2>ghsub-studio <em>/ win64</em></h2>
           </div>
-          <p class="muted" style="font-size:.83rem;line-height:1.58">Clone mã nguồn sạch trực tiếp từ GitHub, chạy <code>setup.bat</code> một lần duy nhất rồi nhấp đúp <code>GHSubStudio.vbs</code> để mở ứng dụng.</p>
+          <p class="muted" style="font-size:.83rem;line-height:1.58">Clone directly from GitHub, run <code>setup.bat</code> once to install Electron, bundled FFmpeg &amp; Python AI workers, then launch via <code>GHSubStudio.vbs</code>.</p>
           <div class="cmd-inline">
             <code>git clone https://github.com/25020616/GHSubStudio.git</code>
-            <button type="button" class="button button-icon" style="width:34px;min-width:34px;min-height:34px" data-copy="git clone https://github.com/25020616/GHSubStudio.git" data-copy-msg="Đã sao chép lệnh git clone!" aria-label="Sao chép lệnh git clone" title="Sao chép">
+            <button type="button" class="button button-icon" style="width:34px;min-width:34px;min-height:34px" data-copy="git clone https://github.com/25020616/GHSubStudio.git" data-copy-msg="Copied git clone command!" aria-label="Copy git clone command" title="Copy">
               <svg class="icon" style="width:15px;height:15px"><use href="#i-copy"/></svg>
             </button>
           </div>
@@ -266,24 +261,23 @@
         </div>
       </section>
 
-      <!-- 3-Column AI Modes Row -->
-      <section class="pv-resource-row section-anchor reveal" id="modes" aria-label="3 chế độ AI">
+      <section class="pv-resource-row section-anchor reveal" id="modes" aria-label="3 AI Modes">
         <article class="bento pv-mode-card">
           <div class="pv-mode-head">
             <span class="pv-index">MODE 1</span>
-            <span class="mode-badge badge-free">Miễn phí · 0 Key</span>
+            <span class="mode-badge badge-free">Free · Zero Key</span>
           </div>
-          <h3>Offline 100% trên máy</h3>
-          <p>Chạy hoàn toàn cục bộ bằng <strong>Faster-Whisper</strong> + <strong>RapidOCR</strong> + <strong>Ollama Local LLM</strong> (tự dự phòng sang bộ dịch miễn phí nếu chưa cài Ollama).</p>
+          <h3>100% Local Offline</h3>
+          <p>Runs locally with <strong>Faster-Whisper</strong> + <strong>RapidOCR</strong> + <strong>Ollama Local LLM</strong> (plus built-in free translator fallback when Ollama is not installed).</p>
         </article>
 
         <article class="bento pv-mode-card">
           <div class="pv-mode-head">
             <span class="pv-index">MODE 2</span>
-            <span class="mode-badge badge-free">Free · 0 thẻ</span>
+            <span class="mode-badge badge-free">Free · No Card</span>
           </div>
-          <h3>Groq API Free siêu tốc</h3>
-          <p>Kết hợp <strong>Groq Whisper Large v3</strong> + xoay vòng thông minh <code>qwen3.8-27b</code> ↔ <code>gpt-oss-120b</code> ↔ <code>gpt-oss-20b</code>, siêu tiết kiệm token cho video dài 10–30 phút.</p>
+          <h3>Groq API Free</h3>
+          <p>Combines <strong>Groq Whisper Large v3</strong> with smart multi-model rotation across <code>qwen3.8-27b</code> ↔ <code>gpt-oss-120b</code> ↔ <code>gpt-oss-20b</code> for fast 10–30 min videos.</p>
         </article>
 
         <article class="bento pv-mode-card">
@@ -291,43 +285,42 @@
             <span class="pv-index">MODE 3</span>
             <span class="mode-badge badge-accent">9-Model 3.x Failover</span>
           </div>
-          <h3>Gemini 3.8 / 3.x Đa phương thức</h3>
-          <p>Tự động xoay vòng qua 9 model 3.x (<code>3.8</code> → <code>3.7</code> → <code>3.5-flash-lite</code> → <code>3-flash-preview</code>…) khi gặp 503, kèm cơ chế <strong>Hybrid Rescue</strong> để không bao giờ gián đoạn.</p>
+          <h3>Gemini 3.8 / 3.x Multimodal</h3>
+          <p>Automatically cascades across 9 Gemini 3.x models (<code>3.8</code> → <code>3.7</code> → <code>3.5-flash-lite</code> → <code>3-flash-preview</code>…) on 503 spikes, backed by <strong>Hybrid Rescue</strong>.</p>
         </article>
       </section>
 
-      <!-- 1.8fr : 1fr Features + System Specs Grid -->
       <section class="pv-project-grid section-anchor reveal" id="features">
         <div class="bento pv-bento-pad">
           <div class="pv-panel-top">
             <span class="pv-index">#03</span>
-            <span class="pv-eyebrow">Bên trong ứng dụng</span>
+            <span class="pv-eyebrow">Inside the studio</span>
           </div>
-          <h2>Trọn bộ công cụ <em>Việt hóa &amp; Lồng tiếng</em></h2>
+          <h2>Complete <em>Localization Suite</em></h2>
           <div class="feature-grid-2">
             <div class="feat-item">
-              <div class="feat-head"><span class="pv-mark"><svg class="icon"><use href="#i-captions"/></svg></span><h3>Xóa Hardsub (Nhanh &amp; LaMa AI)</h3></div>
-              <p>Quét phụ đề in cứng bằng RapidOCR cục bộ (0 quota). Xóa nhanh Delogo/Blur/Band hoặc tái tạo nền sạch bằng <strong>LaMa AI GPU (DirectML)</strong>.</p>
+              <div class="feat-head"><span class="pv-mark"><svg class="icon"><use href="#i-captions"/></svg></span><h3>Hardsub Removal (Fast &amp; LaMa)</h3></div>
+              <p>Detects burned-in subtitles offline via RapidOCR (zero API quota). Clean with Delogo/Blur/Band or reconstruct cleanly via <strong>LaMa AI (DirectML GPU)</strong>.</p>
             </div>
             <div class="feat-item">
               <div class="feat-head"><span class="pv-mark"><svg class="icon"><use href="#i-sparkles"/></svg></span><h3>Auto Watermark → ZuuSub</h3></div>
-              <p>Tự quét logo cố định 4 góc (không nhận nhầm sub dưới), kéo khung tím tinh chỉnh và gắn huy hiệu <strong>ZuuSub</strong> Glass Pill xem trước Live 1:1.</p>
+              <p>Scans 4 corners offline without false-flagging bottom subtitles. Drag the violet box and replace with a crisp <strong>ZuuSub</strong> glass pill previewed live 1:1.</p>
             </div>
             <div class="feat-item">
-              <div class="feat-head"><span class="pv-mark"><svg class="icon"><use href="#i-mic"/></svg></span><h3>Clone giọng Local RTX &amp; API</h3></div>
-              <p>20 giọng Việt/Anh Neural miễn phí, <strong>Seed-VC trên RTX GPU</strong> (miễn phí vĩnh viễn) và <strong>Fish Audio / ElevenLabs</strong> giữ trọn accent ngoại quốc.</p>
+              <div class="feat-head"><span class="pv-mark"><svg class="icon"><use href="#i-mic"/></svg></span><h3>RTX Local &amp; API Voice Cloning</h3></div>
+              <p>20 free VI/EN neural voices, <strong>free local RTX Seed-VC</strong>, and <strong>Fish Audio / ElevenLabs</strong> cross-lingual accent-preserving cloning.</p>
             </div>
             <div class="feat-item">
-              <div class="feat-head"><span class="pv-mark"><svg class="icon"><use href="#i-layers"/></svg></span><h3>Dịch ý sang ý &amp; Giữ tên riêng</h3></div>
-              <p>6 văn phong tự nhiên, giữ nguyên tên quốc tế (<code>Jensen Huang</code>, <code>NVIDIA</code>, <code>TSMC</code>) và cân bằng âm tiết giúp giọng lồng tiếng khớp nhịp.</p>
+              <div class="feat-head"><span class="pv-mark"><svg class="icon"><use href="#i-layers"/></svg></span><h3>Sense-for-Sense Translation</h3></div>
+              <p>6 natural tone presets, strict international proper noun preservation (<code>Jensen Huang</code>, <code>NVIDIA</code>, <code>TSMC</code>), and dubbing syllable pacing.</p>
             </div>
             <div class="feat-item">
-              <div class="feat-head"><span class="pv-mark"><svg class="icon"><use href="#i-cpu"/></svg></span><h3>Xuất MP4 chống đơ (VFR-Safe)</h3></div>
-              <p>Chuẩn hóa video FPS biến thiên (Bilibili, Douyin, YouTube) sang CFR đều đặn, đọc pipe nguyên khung — chạy mượt 100% từ 0:00 đến hết video.</p>
+              <div class="feat-head"><span class="pv-mark"><svg class="icon"><use href="#i-cpu"/></svg></span><h3>VFR-Safe Anti-Freeze Export</h3></div>
+              <p>Normalizes variable-frame-rate videos (Bilibili, Douyin, YouTube) to strict CFR with exact pipe reads so long videos play smoothly to the final frame.</p>
             </div>
             <div class="feat-item">
-              <div class="feat-head"><span class="pv-mark"><svg class="icon"><use href="#i-shield"/></svg></span><h3>Bảo mật API 100% cục bộ</h3></div>
-              <p>Khóa API chỉ lưu tại <code>%APPDATA%\GHSubStudio\config.json</code> trên máy bạn. Mã nguồn minh bạch, không chứa secret hay telemetry.</p>
+              <div class="feat-head"><span class="pv-mark"><svg class="icon"><use href="#i-shield"/></svg></span><h3>100% Local API Key Privacy</h3></div>
+              <p>Keys are stored solely in <code>%APPDATA%\GHSubStudio\config.json</code> on your PC. Open source MIT code with zero telemetry or bundled secrets.</p>
             </div>
           </div>
         </div>
@@ -335,70 +328,69 @@
         <div class="bento pv-bento-pad">
           <div class="pv-panel-top">
             <span class="pv-index">#04</span>
-            <span class="pv-eyebrow">Thông số &amp; Phát hành</span>
+            <span class="pv-eyebrow">Release specs</span>
           </div>
           <h2>Windows <em>Desktop</em></h2>
           <dl class="spec-dl">
-            <div><dt><svg class="icon"><use href="#i-monitor"/></svg> Nền tảng</dt><dd>Windows 10 / 11 x64</dd></div>
-            <div><dt><svg class="icon"><use href="#i-calendar"/></svg> Phiên bản</dt><dd>v2.0.0 · 02/12/2026</dd></div>
+            <div><dt><svg class="icon"><use href="#i-monitor"/></svg> Platform</dt><dd>Windows 10 / 11 x64</dd></div>
+            <div><dt><svg class="icon"><use href="#i-calendar"/></svg> Release</dt><dd>v2.1.0 · EN / VI UI</dd></div>
             <div><dt><svg class="icon"><use href="#i-cpu"/></svg> AI Engine</dt><dd>LaMa · Whisper · Seed-VC</dd></div>
-            <div><dt><svg class="icon"><use href="#i-code"/></svg> Môi trường</dt><dd>Node 20+ · Python 3.10–3.14</dd></div>
-            <div><dt><svg class="icon"><use href="#i-scale"/></svg> Giấy phép</dt><dd>MIT Open Source</dd></div>
+            <div><dt><svg class="icon"><use href="#i-code"/></svg> Runtime</dt><dd>Node 20+ · Python 3.10–3.14</dd></div>
+            <div><dt><svg class="icon"><use href="#i-scale"/></svg> License</dt><dd>MIT Open Source</dd></div>
           </dl>
           <div class="pv-details-actions">
-            <a class="button button-primary" href="https://github.com/25020616/GHSubStudio" target="_blank" rel="noopener noreferrer">Mở kho GitHub <svg class="icon" style="width:15px;height:15px"><use href="#i-arrow-up-right"/></svg></a>
-            <a class="button button-secondary" href="https://github.com/25020616/GHSubStudio/blob/main/README.md" target="_blank" rel="noopener noreferrer">Đọc README <svg class="icon" style="width:15px;height:15px"><use href="#i-arrow-up-right"/></svg></a>
+            <a class="button button-primary" href="https://github.com/25020616/GHSubStudio" target="_blank" rel="noopener noreferrer">Open GitHub Repo <svg class="icon" style="width:15px;height:15px"><use href="#i-arrow-up-right"/></svg></a>
+            <a class="button button-secondary" href="https://github.com/25020616/GHSubStudio/blob/main/README.md" target="_blank" rel="noopener noreferrer">Read README <svg class="icon" style="width:15px;height:15px"><use href="#i-arrow-up-right"/></svg></a>
           </div>
         </div>
       </section>
 
-      <!-- 1.8fr : 1fr Setup Steps + FAQ Grid -->
       <section class="pv-project-grid section-anchor reveal" id="setup">
         <div class="bento pv-bento-pad">
           <div class="pv-panel-top">
             <span class="pv-index">#05</span>
-            <span class="pv-eyebrow">Cài đặt trong 2 phút</span>
+            <span class="pv-eyebrow">2-Minute Setup</span>
           </div>
-          <h2>Tải về. Chạy setup. <em>Bắt đầu.</em></h2>
+          <h2>Clone. Setup. <em>Launch.</em></h2>
           <ol class="setup-steps">
             <li>
               <span class="step-num">1</span>
               <div>
-                <h3>Clone mã nguồn từ GitHub</h3>
-                <p>Lấy bản mã nguồn sạch chính thức từ kho lưu trữ công khai <code>25020616/GHSubStudio</code>.</p>
+                <h3>Clone from GitHub</h3>
+                <p>Fetch the official MIT open-source repository <code>25020616/GHSubStudio</code>.</p>
                 <div class="cmd-inline cmd-inline-wrap">
                   <code>git clone https://github.com/25020616/GHSubStudio.git &amp;&amp; cd GHSubStudio</code>
-                  <button type="button" class="button button-icon" style="width:34px;min-width:34px;min-height:34px" data-copy="git clone https://github.com/25020616/GHSubStudio.git && cd GHSubStudio" data-copy-msg="Đã sao chép lệnh bước 1!" aria-label="Sao chép lệnh bước 1"><svg class="icon" style="width:15px;height:15px"><use href="#i-copy"/></svg></button>
+                  <button type="button" class="button button-icon" style="width:34px;min-width:34px;min-height:34px" data-copy="git clone https://github.com/25020616/GHSubStudio.git && cd GHSubStudio" data-copy-msg="Copied step 1 command!" aria-label="Copy step 1"><svg class="icon" style="width:15px;height:15px"><use href="#i-copy"/></svg></button>
                 </div>
               </div>
             </li>
             <li>
               <span class="step-num">2</span>
               <div>
-                <h3>Chạy cài đặt tự động 1 click (setup.bat)</h3>
-                <p>Tự động cài Electron, FFmpeg đi kèm, tạo Python <code>.venv</code> và cài OpenCV, DirectML, Whisper, RapidOCR, Edge-TTS.</p>
+                <h3>Run one-click setup.bat</h3>
+                <p>Installs Electron, bundled FFmpeg/FFprobe, creates Python <code>.venv</code>, and installs OpenCV, DirectML, Whisper, RapidOCR &amp; Edge-TTS.</p>
                 <div class="cmd-inline">
                   <code>.\setup.bat</code>
-                  <button type="button" class="button button-icon" style="width:34px;min-width:34px;min-height:34px" data-copy=".\setup.bat" data-copy-msg="Đã sao chép .\setup.bat!" aria-label="Sao chép lệnh bước 2"><svg class="icon" style="width:15px;height:15px"><use href="#i-copy"/></svg></button>
+                  <button type="button" class="button button-icon" style="width:34px;min-width:34px;min-height:34px" data-copy=".\setup.bat" data-copy-msg="Copied .\setup.bat!" aria-label="Copy step 2"><svg class="icon" style="width:15px;height:15px"><use href="#i-copy"/></svg></button>
                 </div>
               </div>
             </li>
             <li>
               <span class="step-num">3</span>
               <div>
-                <h3>(Tùy chọn) Bật Clone giọng Local trên GPU NVIDIA RTX</h3>
-                <p>Nếu dùng card NVIDIA RTX, chạy thêm lệnh sau để bật Seed-VC miễn phí vĩnh viễn:</p>
+                <h3>(Optional) Enable Free Local RTX Seed-VC Voice Cloning</h3>
+                <p>On NVIDIA RTX GPUs, install CUDA PyTorch + Seed-VC once for unlimited free local cloning:</p>
                 <div class="cmd-inline cmd-inline-wrap">
                   <code>.venv\Scripts\pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu128 &amp;&amp; .venv\Scripts\pip install seed-vc huggingface_hub matplotlib flatten-dict audiotools tensorboard</code>
-                  <button type="button" class="button button-icon" style="width:34px;min-width:34px;min-height:34px" data-copy=".venv\Scripts\pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu128 && .venv\Scripts\pip install seed-vc huggingface_hub matplotlib flatten-dict audiotools tensorboard" data-copy-msg="Đã sao chép lệnh cài Seed-VC!" aria-label="Sao chép lệnh Seed-VC"><svg class="icon" style="width:15px;height:15px"><use href="#i-copy"/></svg></button>
+                  <button type="button" class="button button-icon" style="width:34px;min-width:34px;min-height:34px" data-copy=".venv\Scripts\pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu128 && .venv\Scripts\pip install seed-vc huggingface_hub matplotlib flatten-dict audiotools tensorboard" data-copy-msg="Copied Seed-VC install command!" aria-label="Copy Seed-VC command"><svg class="icon" style="width:15px;height:15px"><use href="#i-copy"/></svg></button>
                 </div>
               </div>
             </li>
             <li>
               <span class="step-num">4</span>
               <div>
-                <h3>Khởi chạy ứng dụng</h3>
-                <p>Nhấp đúp <code>GHSubStudio.vbs</code> (không hiện cửa sổ terminal) hoặc chạy <code>npm start</code>, kéo thả video vào và sử dụng ngay.</p>
+                <h3>Launch GHSub Studio</h3>
+                <p>Double-click <code>GHSubStudio.vbs</code> (windowless) or run <code>npm start</code>, drop in any video, and start localizing.</p>
               </div>
             </li>
           </ol>
@@ -407,25 +399,25 @@
         <div class="bento pv-bento-pad section-anchor" id="faq">
           <div class="pv-panel-top">
             <span class="pv-index">#06</span>
-            <span class="pv-eyebrow">Hỏi đáp nhanh</span>
+            <span class="pv-eyebrow">Good to know</span>
           </div>
-          <h2>Câu hỏi <em>thường gặp</em></h2>
+          <h2>Frequently <em>asked</em></h2>
           <div class="faq-list">
             <details open>
-              <summary>Gemini 3.8 báo 503 cao tải thì sao?<svg class="icon" style="width:15px;height:15px"><use href="#i-chevron-right"/></svg></summary>
-              <p>GHSub Studio tự động xoay vòng qua 9 model Gemini 3.x (<code>3.8</code> → <code>3.7</code> → <code>3.5-flash-lite</code> → <code>3-flash-preview</code>…). Nếu server Video của Gemini quá tải đồng loạt, chế độ Hybrid Rescue tự tách lời trên máy rồi dịch nhẹ để công việc luôn hoàn tất.</p>
+              <summary>How does Gemini 503 failover work?<svg class="icon" style="width:15px;height:15px"><use href="#i-chevron-right"/></svg></summary>
+              <p>It cascades across 9 Gemini 3.x models (<code>3.8</code> → <code>3.7</code> → <code>3.5-flash-lite</code> → <code>3-flash-preview</code>…) with fast per-request timeouts. If video multimodal is globally overloaded, Hybrid Rescue extracts speech/OCR locally and translates lightweight batches automatically.</p>
             </details>
             <details>
-              <summary>Không có API Key có dùng được không?<svg class="icon" style="width:15px;height:15px"><use href="#i-chevron-right"/></svg></summary>
-              <p>Hoàn toàn được! Mode 1 (Offline 100%) chạy thẳng bằng Whisper + RapidOCR + Ollama / bộ dịch miễn phí trên máy mà không cần bất kỳ key hay thẻ nào.</p>
+              <summary>Can I use it with zero API keys?<svg class="icon" style="width:15px;height:15px"><use href="#i-chevron-right"/></svg></summary>
+              <p>Yes! Mode 1 runs 100% locally via Faster-Whisper, RapidOCR, and Ollama or the built-in free translator — zero API keys required.</p>
             </details>
             <details>
-              <summary>Chỉ muốn xóa Watermark &amp; gắn ZuuSub thì sao?<svg class="icon" style="width:15px;height:15px"><use href="#i-chevron-right"/></svg></summary>
-              <p>Mở video → tab <strong>Watermark</strong> → bấm <strong>Tự quét Watermark</strong> → bật <strong>Thay bằng ZuuSub</strong> → bấm Xuất Video luôn, không cần tạo phụ đề.</p>
+              <summary>Can I only remove &amp; swap watermarks?<svg class="icon" style="width:15px;height:15px"><use href="#i-chevron-right"/></svg></summary>
+              <p>Yes. Open a video, go to the <strong>Watermark</strong> tab, click <strong>Auto Detect</strong>, toggle <strong>ZuuSub</strong> replacement, and export immediately.</p>
             </details>
             <details>
-              <summary>API Key của tôi có an toàn không?<svg class="icon" style="width:15px;height:15px"><use href="#i-chevron-right"/></svg></summary>
-              <p>100% an toàn — khóa API chỉ lưu cục bộ trong <code>%APPDATA%\GHSubStudio\config.json</code> trên Windows của bạn, gửi thẳng tới Google/Groq/Fish/ElevenLabs và không đi qua máy chủ trung gian.</p>
+              <summary>Where are my API keys stored?<svg class="icon" style="width:15px;height:15px"><use href="#i-chevron-right"/></svg></summary>
+              <p>Only locally on your PC at <code>%APPDATA%\GHSubStudio\config.json</code>. Never committed to Git or routed through any intermediary server.</p>
             </details>
           </div>
         </div>
@@ -445,33 +437,31 @@
     </div>
   </footer>
 
-  <!-- Lightbox Modal -->
   <dialog id="image-dialog" class="dialog image-dialog" aria-labelledby="lightbox-title">
     <div class="dialog-surface">
       <div class="dialog-heading">
-        <h2 id="lightbox-title">GHSub Studio — Không gian làm việc</h2>
-        <button type="button" id="btn-close-lightbox" class="button button-icon" aria-label="Đóng ảnh"><svg class="icon"><use href="#i-x"/></svg></button>
+        <h2 id="lightbox-title">GHSub Studio — Studio Workspace</h2>
+        <button type="button" id="btn-close-lightbox" class="button button-icon" aria-label="Close image"><svg class="icon"><use href="#i-x"/></svg></button>
       </div>
-      <img id="lightbox-img" src="assets/ghsub-studio-preview.png" width="1360" height="850" alt="Ảnh phóng to giao diện GHSub Studio" />
+      <img id="lightbox-img" src="assets/ghsub-studio-preview.png?v=2.1" width="1360" height="850" alt="Enlarged GHSub Studio preview" />
     </div>
   </dialog>
 
-  <!-- Ctrl+K Search Palette Modal -->
   <dialog id="search-dialog" class="dialog" aria-labelledby="search-title">
     <div class="dialog-surface">
       <div class="dialog-heading">
-        <h2 id="search-title">Tìm nhanh trên GHSub Studio</h2>
-        <button type="button" id="btn-close-search" class="button button-icon" aria-label="Đóng tìm kiếm"><svg class="icon"><use href="#i-x"/></svg></button>
+        <h2 id="search-title">Search GHSub Studio</h2>
+        <button type="button" id="btn-close-search" class="button button-icon" aria-label="Close search"><svg class="icon"><use href="#i-x"/></svg></button>
       </div>
       <div class="palette-search">
         <svg class="icon"><use href="#i-search"/></svg>
-        <input id="palette-input" type="search" autocomplete="off" placeholder="Thử “Gemini”, “Watermark”, “ZuuSub”, “Seed-VC”, “setup”…" aria-label="Tìm nhanh" />
+        <input id="palette-input" type="search" autocomplete="off" placeholder="Try “Gemini”, “Watermark”, “ZuuSub”, “Seed-VC”, “setup”…" aria-label="Search" />
       </div>
       <div id="palette-results" class="palette-results" role="listbox"></div>
       <div class="palette-footer">
-        <span><kbd>↑</kbd> <kbd>↓</kbd> Di chuyển</span>
-        <span><kbd>Enter</kbd> Mở mục chọn</span>
-        <span><kbd>Esc</kbd> Đóng</span>
+        <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open result</span>
+        <span><kbd>Esc</kbd> Close</span>
       </div>
     </div>
   </dialog>
