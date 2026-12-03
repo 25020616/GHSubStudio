@@ -1,129 +1,203 @@
+<div align="center">
+
 # GHSub Studio
 
-> **Desktop AI Video Localization Studio for Windows** — Tự động nhận diện & xóa phụ đề in cứng (Hardsub), tự quét xóa Watermark & thay bằng logo **`ZuuSub`**, dịch ngữ cảnh chuẩn xưng hô sang **Tiếng Việt / Tiếng Anh**, và **Lồng tiếng / Clone giọng nhân vật gốc** bằng GPU RTX hoặc Cloud API.
+**All-in-One Windows Desktop AI Video Localization, Hardsub & Auto Watermark Removal (`ZuuSub`), and Cross-Lingual Voice Cloning Studio**
 
-🌐 **Website chính thức:** [https://ghsubstudio.giahuydevtrai.online](https://ghsubstudio.giahuydevtrai.online)  
-👤 **Tác giả:** Nguyễn Gia Huy ([giahuydevtrai.online](https://giahuydevtrai.online))  
-📦 **Mã nguồn:** [github.com/25020616/GHSubStudio](https://github.com/25020616/GHSubStudio)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-0078D6?style=flat-square&logo=windows)](#system-requirements)
+[![Electron](https://img.shields.io/badge/Electron-35-47848F?style=flat-square&logo=electron)](#architecture)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python)](#installation)
+[![UI Language](https://img.shields.io/badge/UI-English%20(Default)%20%7C%20Ti%E1%BA%BFng%20Vi%E1%BB%87t-7498F4?style=flat-square)](#interface-language-en--vi)
+[![License](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)](LICENSE)
 
-![GHSub Studio Workspace Preview](./assets/ghsub-studio-preview.png)
+[**Official Website**](https://ghsubstudio.giahuydevtrai.online) · [**Quick Start**](#installation) · [**User Guide**](#step-by-step-usage-guide) · [**Security & Privacy**](#security--api-key-privacy)
 
----
+<br/>
 
-## ✨ Tính năng nổi bật
+<img src="assets/ghsub-studio-preview.png" alt="GHSub Studio Workspace Preview (English UI)" width="960" />
 
-### 1. Nhận diện & Dịch ngữ cảnh thông minh (3 Chế độ AI — 0 bắt buộc trả phí)
-- **Mode 1 — Offline 100% (Miễn phí, không cần API Key):** Chạy hoàn toàn trên máy tính của bạn bằng `faster-whisper` (nghe thoại) + `RapidOCR` (đọc chữ hardsub) + `Ollama Local LLM` (dịch ngữ cảnh, tự dự phòng sang bộ dịch miễn phí nếu chưa cài Ollama).
-- **Mode 2 — Groq API Free (Không cần thẻ, siêu tốc & tiết kiệm token):** Dùng `RapidOCR` Offline (0 quota) + `Groq Whisper Large v3` + xoay vòng thông minh `qwen/qwen3.8-27b` ↔ `openai/gpt-oss-120b` ↔ `openai/gpt-oss-20b` để tránh bị chờ giới hạn token/phút.
-- **Mode 3 — Google Gemini 3.8 / 3.x (Đa phương thức hình + tiếng):** Tự động xoay vòng qua chuỗi **9 model Gemini 3.x** (`gemini-3.8-flash` → `3.7-flash` → `3.5-flash-lite` → `3-flash-preview` → `3.1-flash-lite-preview` → `3.6-flash` → `3.5-flash` → `3.1-flash-lite` → `flash-lite-latest`) khi gặp quá tải `503/429`, kèm chế độ **Hybrid Rescue** tự tách thoại cục bộ + dịch nhẹ nếu server Video quá tải.
-- **Biên dịch Ý sang Ý & Giữ tên riêng:** Dịch tự nhiên theo 6 văn phong (*Đời thường, Phim ảnh/Drama, Cổ trang/Kiếm hiệp, Review/Vlog/Douyin, Anime, Bản tin VTV*), hỗ trợ đầu ra **Tiếng Việt** hoặc **Tiếng Anh**, giữ nguyên tên riêng quốc tế (VD: `Jensen Huang`, `NVIDIA`, `TSMC`, `Elon Musk`...) và tự cân bằng số âm tiết để khớp nhịp nói.
-
-### 2. Xóa Hardsub & Tự động xóa Watermark → Thay bằng `ZuuSub`
-- **Xóa Hardsub (Phụ đề in cứng):**
-  - *Chế độ Nhanh (vài giây):* Delogo nội suy nền, Gaussian Blur mịn, hoặc dải nền tối kiểu Douyin/TikTok.
-  - *Chế độ Đẹp (AI Inpainting):* **LaMa AI** (chạy GPU DirectML) hoặc **OpenCV Telea** tách nét chữ và tái tạo nền phía sau sạch sẽ.
-- **Tự quét Watermark (Auto Detect) & Gắn `ZuuSub`:**
-  - Tự động quét 4 góc video bằng 2 tín hiệu Offline (độ tĩnh cạnh theo thời gian + RapidOCR lặp chữ cố định), loại trừ hoàn toàn vùng phụ đề dưới để không nhận nhầm hardsub.
-  - Kéo thả khung tím ngay trên video để tinh chỉnh vùng xóa.
-  - Gắn watermark thay thế sắc nét (mặc định **`ZuuSub`**, tùy chỉnh chữ, kích thước, độ rõ, 3 phong cách *Glass Pill / Chữ trắng bóng đổ / Chữ mờ tinh tế*, tự đè đúng vị trí watermark vừa xóa) kèm **xem trước Live 1:1**.
-  - Hỗ trợ xuất riêng **chỉ xóa/thay Watermark** mà không cần tạo phụ đề.
-
-### 3. Lồng tiếng AI & Clone giọng xuyên ngôn ngữ (Tiếng Việt / Tiếng Anh)
-- **20 Giọng Neural có sẵn (Miễn phí):** 10 giọng Tiếng Việt (Nam/Nữ: MC, Review, Kể chuyện, Anime...) + 10 giọng Tiếng Anh chuẩn Mỹ (US Neural), kèm cơ chế dự phòng tự động khi Edge TTS gián đoạn.
-- **Clone Local trên GPU NVIDIA RTX (Miễn phí vĩnh viễn — Seed-VC):** Tự trích 6–12 giây giọng nói sạch nhất của nhân vật gốc trong video → giữ nguyên chất giọng, màu giọng & độ trầm bổng khi nói Tiếng Việt / Tiếng Anh chuẩn phát âm 100%.
-- **Clone API giữ nguyên Accent ngoại quốc (Fish Audio / ElevenLabs):** Giữ cả chất giọng lẫn âm hưởng accent gốc (VD: giọng người Trung nói Tiếng Việt hoặc Tiếng Anh tự nhiên).
-- **Auto Sync khớp nhịp thông minh:** Tự mượn khoảng lặng & căn tốc độ giọng đọc tự nhiên, tránh tua nhanh khó nghe.
-
-### 4. Engine xuất video chống đơ khung hình (VFR-Safe)
-- Tự chuẩn hóa video FPS biến thiên (VFR — phổ biến trên Bilibili, Douyin, YouTube) sang chuẩn CFR đều đặn, đọc pipe nguyên khung hình (`read_exact`), đồng bộ PTS hình & tiếng — đảm bảo video dài chạy mượt từ `0:00` đến giây cuối cùng không bị đứng hình giữa chừng.
+</div>
 
 ---
 
-## 💻 Yêu cầu hệ thống
+## Overview
 
-| Thành phần | Tối thiểu | Khuyên dùng |
-|---|---|---|
-| Hệ điều hành | Windows 10 / 11 (64-bit) | Windows 11 x64 |
-| Node.js | v20 trở lên | v22 LTS trở lên |
-| Python | 3.10 – 3.14 (64-bit) | Python 3.11 / 3.14 |
-| RAM | 8 GB | 16 GB trở lên |
-| GPU | Không bắt buộc (chạy CPU vẫn mượt) | GPU hỗ trợ DirectML (LaMa AI) hoặc NVIDIA RTX CUDA 12.x (Clone giọng Seed-VC) |
+**GHSub Studio** is a native Windows desktop application built with Electron, Node.js, bundled FFmpeg/FFprobe, and a local Python AI engine (`RapidOCR`, `faster-whisper`, `LaMa ONNX DirectML`, and `Seed-VC CUDA`).
+
+Drop any foreign-language video (Chinese, Japanese, Korean, English, etc.) into the workspace to automatically detect embedded softsubs or burned-in hardsubs, clean up hardsubs and static corner watermarks, translate meaning-for-meaning while keeping proper nouns intact, dub with 20 neural voices or zero-shot voice cloning, and export a crisp CFR `.MP4` + companion `.SRT`.
 
 ---
 
-## 🚀 Hướng dẫn cài đặt (2 phút)
+## Key Features
 
-### Bước 1: Tải mã nguồn
-```bash
-git clone https://github.com/25020616/GHSubStudio.git
-cd GHSubStudio
+### 1. Bilingual Interface — English Default + Instant `EN / VI` Switcher
+- Launches in **English (`EN`)** by default with a floating glass **`EN | VI`** pill switcher right in the topbar.
+- Switching between **English** and **Tiếng Việt** updates every screen, tab, tooltip, dialog, and setting instantly without restarting, and persists across sessions.
+- Independently switch your **Output Localization Language** between **English** and **Vietnamese** in `#02 AI Analysis & Localization`.
+
+### 2. Three Flexible AI Modes + 9-Model Gemini 3.8 / 3.x Auto-Failover
+| Mode | Cost / API Key | Highlights |
+| :--- | :--- | :--- |
+| **Mode 1 — 100% Offline** | Free, Zero API Key | Local `faster-whisper` speech recognition + `RapidOCR` hardsub reader + local `Ollama` LLM (or automatic free fallback). |
+| **Mode 2 — Groq API Free** | Free tier, no credit card | Local `RapidOCR` detection (0 API quota) + `whisper-large-v3-turbo` + `qwen/qwen3.8-27b` / `gpt-oss-120b` ultra-fast contextual translation. |
+| **Mode 3 — Google Gemini API** | Free tier or paid key | Multimodal Vision + Audio (`gemini-3.8-flash` & 3.x family) that watches frames, reads hardsubs, and listens to speech simultaneously. |
+
+- **9-Model Gemini 3.x Cascade**: When `gemini-3.8-flash` hits HTTP `503 High Demand` or `429 Rate Limit`, GHSub Studio automatically rotates through `gemini-3.7-flash → gemini-3.5-flash-lite → gemini-3-flash-preview → gemini-3.1-flash-lite-preview → gemini-3.6-flash → gemini-3.5-flash → gemini-3.1-flash-lite → gemini-flash-lite-latest` with a 90-second busy-model cooldown and fast timeouts.
+- **Hybrid 503 Rescue**: If all cloud video endpoints are congested simultaneously, the pipeline seamlessly falls back to local `RapidOCR` / Whisper extraction plus lightweight text-only translation so your workflow never stalls.
+
+### 3. Smart Hardsub Removal & Auto Corner Watermark (`ZuuSub`)
+- **Hardsub Detection & Removal**: Automatically locates bottom-third burned-in subtitles and draws an interactive draggable blue ROI box. Choose between **Fast Mode** (`Delogo` / `Gaussian Blur` / `Dark Frosted Band`) or **Quality Mode** (`LaMa AI` ONNX Deep Inpainting accelerated via DirectML GPU, masking text strokes only).
+- **4-Corner Auto Watermark Detection**: Scans 6 evenly sampled frames across all 4 corners using a dual-signal static edge + temporal variance detector (with built-in bottom-hardsub bleed exclusion) to catch Bilibili, Douyin, TikTok, or TV corner logos automatically.
+- **Branded Replacement (`ZuuSub`)**: Replace the removed watermark in-place (or at any custom corner) with a 2×-supersampled Pillow PNG overlay (`Frosted Glass Pill`, `Crisp White + Shadow`, or `Minimal`) with live preview and standalone watermark-only export.
+
+### 4. Multilingual Neural Dubbing & Cross-Lingual Voice Cloning
+- **20 Free Neural Presets**: 10 English (US Neural) + 10 Vietnamese voices across male/female broadcast, storytelling, review/shorts, documentary, and anime styles.
+- **100% Free Local GPU Voice Cloning (`Seed-VC` on NVIDIA RTX)**: Automatically extracts the cleanest 10-second reference clip from the source video and clones the speaker's vocal timbre and intonation locally on CUDA.
+- **Cloud API Accent-Preserving Cloning**: Plug in your own **Fish Audio** (`s2.1-pro-free` / `s2.1-pro`) or **ElevenLabs** (`eleven_multilingual_v2`) API key to preserve the speaker's native accent across languages.
+- **Natural Auto-Sync**: Borrows adjacent silence gaps and dynamically adjusts neural speech rate to stay lip-synced without unnatural chipmunk speedups.
+
+### 5. VFR-Safe Video Engine (Zero Frame Freezes)
+- Normalizes variable frame rate (VFR) screen recordings and phone/Bilibili clips into constant frame rate (CFR) before inpainting and uses exact byte-buffered pipe reads (`read_exact`) on Windows to guarantee smooth playback with zero frozen frames.
+
+---
+
+## Welcome Screen Preview
+
+<div align="center">
+  <img src="assets/ghsub-studio-welcome.png" alt="GHSub Studio Welcome Screen (English Default)" width="900" />
+</div>
+
+---
+
+## System Requirements
+
+- **OS**: Windows 10 / Windows 11 (64-bit)
+- **Node.js**: v18+ (v20 LTS or v22 recommended)
+- **Python**: 3.10 – 3.14 (with `pip` and `venv`)
+- **GPU (Optional, Recommended)**:
+  - DirectML-compatible GPU (NVIDIA / AMD / Intel) for accelerated **LaMa AI** hardsub inpainting.
+  - NVIDIA CUDA GPU (6 GB+ VRAM) for fast local **Seed-VC** voice cloning.
+- **FFmpeg / FFprobe**: Bundled automatically via `ffmpeg-static` and `ffprobe-static` (no manual PATH setup needed).
+
+---
+
+## Installation
+
+### Quick Setup (Windows — ~2 Minutes)
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/25020616/GHSubStudio.git
+   cd GHSubStudio
+   ```
+
+2. **Run the automated installer**:
+   Double-click `setup.bat` (or run it in PowerShell / Command Prompt):
+   ```bat
+   setup.bat
+   ```
+   This installs Node.js dependencies (`Electron 35`, `ffmpeg-static`, `ffprobe-static`), creates an isolated Python `.venv`, and installs the local AI packages from `requirements.txt`.
+
+3. **Launch GHSub Studio**:
+   - Double-click **`GHSubStudio.vbs`** (recommended — opens cleanly with no console window), or
+   - Double-click **`GHSubStudio.bat`**, or
+   - Run `npm start` from your terminal.
+
+> **Optional Local LLM for Mode 1 Offline**: Install [Ollama](https://ollama.com/download) and run `ollama pull qwen2.5:7b` for deeper offline context translation. Without Ollama, Mode 1 still works immediately via built-in free fallback translation.
+
+---
+
+## Step-by-Step Usage Guide
+
+### Step 1 — Load a Video
+Drag and drop any `.mp4`, `.mkv`, `.mov`, `.webm`, or `.avi` file onto the dropzone (or click **Open Video**).
+
+### Step 2 — Choose UI Language, Output Language & AI Mode
+- **UI Language**: Click **`EN | VI`** in the topbar at any time to switch between English (default) and Vietnamese.
+- **Output Language**: In card `#02`, select **English** or **Vietnamese** output.
+- **AI Mode**: Pick **100% Offline**, **Groq API Free**, or **Gemini API** (click **AI Settings** to paste your own API keys if using Mode 2 or Mode 3).
+- **Context Notes (Optional)**: Add speaker roles or proper nouns (e.g., *"Tech anchor covering NVIDIA CEO Jensen Huang"*) to maximize translation accuracy.
+
+### Step 3 — Analyze & Edit Subtitles
+Click **Analyze & Generate Subs**. GHSub Studio will:
+1. Detect embedded softsubs, bottom hardsubs, or pure speech.
+2. Scan all 4 corners for static watermarks.
+3. Generate timestamped, context-aware subtitles in `#03 Script`.
+
+Click any subtitle row to seek the video and live-preview your edits, or click **Retranslate Context** to re-run translation with a new tone without re-extracting audio.
+
+### Step 4 — Fine-Tune Removal, Watermark, Dubbing & Style
+- **Remove Sub tab**: Adjust the blue dashed ROI box over burned-in source subtitles and pick **Fast Mode** or **LaMa AI Inpainting**.
+- **Watermark tab**: Click **Auto Detect**, drag the violet ROI box if needed, and toggle **Replace with ZuuSub** (custom text, Glass Pill / Clean / Minimal style, scale, opacity).
+- **Dubbing & Clone tab**: Pick **Preset Voices**, **Local Clone (RTX)**, or **API Clone (Accent)** and click **Preview** to audition immediately.
+- **Sub Style tab**: Customize font, size, bottom margin, outline color, bold, and frosted background box with live preview on the video stage.
+
+### Step 5 — Export `.MP4` & `.SRT`
+Click **Export Video (.MP4)** (or **Export .SRT** for subtitles only). Keep **Also save `.en.srt` / `.vi.srt`** checked to save a companion subtitle file next to your exported video.
+
+---
+
+## Interface Language (`EN / VI`)
+
+- **Default**: English (`en`).
+- **Switcher**: Floating **`EN | VI`** segmented pill in the topbar.
+- **Persistence**: Saved automatically to `uiLang` inside your local `%APPDATA%\GHSubStudio\config.json` (and `localStorage`).
+
+---
+
+## Security & API Key Privacy
+
+- **Zero Bundled Secrets**: This repository contains **no** API keys, tokens, credentials, or user config files.
+- **100% Local Storage**: Any keys you enter in **AI Settings** (Gemini, Groq, Fish Audio, ElevenLabs) are stored exclusively on your own machine under `%APPDATA%\GHSubStudio\config.json` (never uploaded to any third-party server or telemetry endpoint).
+- **Direct API Calls Only**: When using cloud modes, requests are sent directly from your PC to the official provider endpoints you configure (`generativelanguage.googleapis.com`, `api.groq.com`, `api.fish.audio`, `api.elevenlabs.io`).
+- **Hardened `.gitignore`**: `.env`, `config.json`, `secrets.json`, `*.key`, `.venv/`, `node_modules/`, model weights, and media files are strictly excluded from Git.
+
+---
+
+## Architecture
+
+```text
+GHSubStudio/
+├── electron/
+│   ├── main.js              # Electron main process, IPC handlers & native dialogs
+│   └── preload.js           # Secure contextBridge API exposed to renderer
+├── renderer/
+│   ├── index.html           # English-default UI shell with data-i18n hooks
+│   ├── i18n.js              # Complete EN / VI UI localization dictionary
+│   ├── app.js               # Studio state, live ROI overlays, audio sync & events
+│   ├── styles.css           # Glass chrome, bento cards, dark/light themes
+│   └── fonts/               # Bundled Plus Jakarta Sans & Instrument Serif
+├── services/
+│   ├── ai.js                # 9-model Gemini 3.x failover, Groq Free & Ollama/Free
+│   ├── config.js            # Local config persistence & model auto-migration
+│   ├── ffmpeg.js            # Bundled FFmpeg/FFprobe, VFR→CFR & ASS/PNG rendering
+│   ├── pipeline.js          # End-to-end orchestrator + Hybrid 503 Rescue
+│   ├── subtitle.js          # SRT/ASS parser, formatter & wrap engine
+│   └── tts.js               # Edge Neural TTS, Seed-VC RTX, Fish Audio & ElevenLabs
+├── engine/
+│   ├── local_ai_worker.py   # RapidOCR, faster-whisper, 4-corner watermark & Pillow PNG
+│   ├── inpaint_worker.py    # LaMa ONNX DirectML & OpenCV Telea inpainting (read_exact)
+│   └── voice_clone_worker.py# Local CUDA Seed-VC zero-shot voice cloning
+├── scripts/
+│   └── smoke-test.js        # 7-step automated offline & AI pipeline verification
+├── GHSubStudio.vbs          # Silent Windows launcher (no terminal window)
+├── GHSubStudio.bat          # Console launcher
+├── setup.bat                # Automated Node + Python .venv setup
+└── requirements.txt         # Python AI engine dependencies
 ```
 
-### Bước 2: Cài đặt tự động (1 cú nhấp chuột)
-Chạy file **`setup.bat`** (hoặc chạy thủ công bằng terminal):
-```powershell
-npm install
-python -m venv .venv
-.\.venv\Scripts\pip install -r requirements.txt
-```
-
-### Bước 3 (Tùy chọn): Bật Clone giọng Local miễn phí trên GPU NVIDIA RTX (Seed-VC)
-Nếu máy bạn có card NVIDIA RTX (từ RTX 3050 / 4050 / 5050 trở lên):
-```powershell
-.\.venv\Scripts\pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu128
-.\.venv\Scripts\pip install seed-vc huggingface_hub matplotlib flatten-dict audiotools tensorboard
-```
-
-### Bước 4: Mở ứng dụng
-- Nhấp đúp **`GHSubStudio.vbs`** (mở trực tiếp, không hiện cửa sổ dòng lệnh đen) hoặc **`GHSubStudio.bat`**.
-- Hoặc chạy từ terminal: `npm start`.
-
 ---
 
-## 📖 Hướng dẫn sử dụng chi tiết
+## Verification
 
-### 1. Chọn chế độ AI (Bấm nút `Cài đặt AI` góc trên phải)
-| Chế độ | Chi phí | Cần API Key? | Phù hợp khi nào? |
-|---|---|---|---|
-| **1. Offline 100%** | Miễn phí | Không | Không muốn tạo key, dùng hoàn toàn trên máy (cài thêm [Ollama](https://ollama.com) + `ollama pull qwen2.5:7b` để dịch ngữ cảnh mượt hơn). |
-| **2. Groq API Free** | Miễn phí (0 thẻ) | Có ([console.groq.com/keys](https://console.groq.com/keys)) | Video dài, cần tốc độ siêu nhanh & tiết kiệm quota. |
-| **3. Gemini 3.8 / 3.x** | Có Free Tier | Có ([aistudio.google.com/apikey](https://aistudio.google.com/apikey)) | Cần AI xem trực tiếp hình ảnh + nghe giọng để chọn đại từ xưng hô sát ngữ cảnh nhất. Tự động xoay vòng 9 model 3.x khi gặp 503. |
+Run the built-in 7-step automated smoke test (tests Python engine, FFprobe, RapidOCR hardsub detection, full offline localization, softsub parsing, fast render, and AI inpainting):
 
-### 2. Quy trình Việt hóa / Anh hóa video chuẩn 4 bước
-1. **Mở video:** Kéo thả file (`.mp4`, `.mkv`, `.mov`, `.webm`, `.avi`) vào cửa sổ ứng dụng hoặc bấm **Chọn video**.
-2. **Chọn ngôn ngữ đầu ra & phong cách:** Ở khung `#02 AI ANALYSIS`, chọn **Tiếng Việt** hoặc **Tiếng Anh**, chọn phong cách dịch (*Đời thường / Phim ảnh / Cổ trang / Review Douyin / Anime / VTV*) và ghi chú xưng hô nếu muốn (VD: *"MC nam dẫn bản tin về CEO NVIDIA Jensen Huang"*).
-3. **Phân tích & Chỉnh sửa kịch bản:**
-   - Bấm **Phân tích & Tạo Sub**.
-   - Nếu video có Hardsub, khung xanh tự bám vào vùng chữ gốc; nếu có Watermark ở góc, app tự quét vị trí góc luôn.
-   - Sửa trực tiếp lời thoại hoặc mốc thời gian ở cột **#03 Kịch bản** bên phải — phụ đề sẽ hiển thị Live ngay trên video.
-4. **Tùy chỉnh các tab xử lý & Xuất video:**
-   - **Tab `Xóa Sub Gốc`:** Chọn **Chế độ Nhanh** (*Delogo / Blur / Band*) hoặc **Chế độ Đẹp (LaMa AI Inpainting)**, kéo khung xanh nếu cần chỉnh vùng xóa.
-   - **Tab `Watermark`:** Bấm **Tự quét Watermark** → bật **Xóa Watermark gốc** → bật **Thay bằng Watermark `ZuuSub`** (tùy chỉnh tên, kiểu Glass Pill / Clean / Minimal, cỡ chữ, độ rõ, đặt đè đúng vị trí logo cũ).
-   - **Tab `Lồng tiếng & Clone`:** Bật lồng tiếng, chọn **Giọng có sẵn**, **Clone Local (RTX)** hoặc **Clone API (Fish Audio / ElevenLabs)**, bấm **Nghe thử** rồi bấm Play video để kiểm tra khớp nhịp trước khi xuất.
-   - **Tab `Giao diện Sub`:** Chọn font, cỡ chữ, màu viền, vị trí từ đáy, hộp nền mờ.
-   - Cuối cùng bấm **Xuất Video (.MP4)** (tự động lưu kèm file `.vi.srt` / `.en.srt` nếu tick chọn).
-
----
-
-## 🔒 Bảo mật & Quyền riêng tư (API Keys)
-
-- **Không bao giờ lưu API Key trong mã nguồn.** Tất cả API Key (Gemini, Groq, Fish Audio, ElevenLabs) chỉ được lưu cục bộ trên máy cá nhân của bạn tại:
-  `%APPDATA%\GHSubStudio\config.json` (tự động kế thừa dữ liệu nếu bạn nâng cấp từ `SubVietStudio`).
-- Các model AI cục bộ (LaMa ~200 MB, Whisper, Seed-VC ~1.8 GB) được lưu trong `%APPDATA%\GHSubStudio\models\` và không đẩy lên Git.
-- Bạn hoàn toàn có thể kiểm tra tệp `.gitignore` để yên tâm không có tệp cấu hình cá nhân hay secret nào lọt vào kho lưu trữ.
-
----
-
-## 🧪 Kiểm thử nhanh hệ thống
-
-Sau khi cài đặt, bạn có thể chạy bộ smoke test tự động (7 bài test: Engine GPU, Probe, RapidOCR, Offline Pipeline, Softsub, Fast Render, AI Inpainting):
 ```bash
 npm run test:pipeline
 ```
 
 ---
 
-## 📄 Giấy phép
+## License
 
-Phát hành theo giấy phép **MIT License** — xem chi tiết tại tệp [LICENSE](./LICENSE).  
-Phát triển bởi **Nguyễn Gia Huy** · [giahuydevtrai.online](https://giahuydevtrai.online)
+Released under the [MIT License](LICENSE). Built by **Nguyễn Gia Huy** ([giahuydevtrai.online](https://giahuydevtrai.online)).

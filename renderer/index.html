@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GHSub Studio — Dịch, Xóa Sub, Watermark &amp; Lồng Tiếng AI</title>
+  <title>GHSub Studio — AI Video Subtitle, Watermark &amp; Dubbing Studio</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -35,29 +35,34 @@
       </div>
 
       <div class="topbar-meta">
-        <button id="badge-provider" class="status-pill status-pill-btn" title="Bấm để đổi chế độ AI (Offline / Groq Free / Gemini)">
+        <button id="badge-provider" class="status-pill status-pill-btn" title="Click to switch AI mode (Offline / Groq Free / Gemini)" data-i18n-title="badgeProviderTitle">
           <span class="dot dot-ok"></span>
-          <span id="badge-provider-text">Offline 100% (Miễn phí)</span>
+          <span id="badge-provider-text" data-i18n="badgeProviderDefault">100% Offline (Free)</span>
         </button>
-        <div id="badge-gpu" class="status-pill" title="Trạng thái Engine AI Inpainting">
+        <div id="badge-gpu" class="status-pill" title="AI Inpainting Engine status" data-i18n-title="badgeGpuTitle">
           <span class="dot dot-idle"></span>
-          <span id="badge-gpu-text">Đang kiểm tra AI...</span>
+          <span id="badge-gpu-text" data-i18n="badgeGpuChecking">Checking AI engine...</span>
         </div>
       </div>
 
       <div class="topbar-actions">
-        <button id="btn-toggle-theme" class="btn btn-icon" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
+        <div id="ui-lang-switch" class="seg-switch seg-switch-sm ui-lang-switch" role="group" aria-label="Interface language" data-i18n-aria-label="uiLangAria" title="Switch interface language (English / Tiếng Việt)" data-i18n-title="uiLangTitle">
+          <span id="ui-lang-pill" class="seg-selected-pill" aria-hidden="true"></span>
+          <button type="button" id="btn-ui-lang-en" class="seg-btn active" data-uilang="en">EN</button>
+          <button type="button" id="btn-ui-lang-vi" class="seg-btn" data-uilang="vi">VI</button>
+        </div>
+        <button id="btn-toggle-theme" class="btn btn-icon" title="Toggle Light / Dark theme" aria-label="Toggle Light / Dark theme" data-i18n-title="toggleTheme" data-i18n-aria-label="toggleTheme">
           <svg id="icon-theme-sun" width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
           <svg id="icon-theme-moon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20.2 14.3A8.2 8.2 0 1 1 9.7 3.8a6.5 6.5 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
         </button>
         <button id="btn-open-video" class="btn btn-secondary">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z" stroke="currentColor" stroke-width="1.9"/></svg>
-          Chọn video
+          <span data-i18n="btnOpenVideo">Open Video</span>
         </button>
         <button id="btn-open-settings" class="btn btn-secondary btn-settings">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.9"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="currentColor" stroke-width="1.65"/></svg>
-          Cài đặt AI
-          <span id="settings-alert-dot" class="alert-dot hidden" title="Chưa nhập API Key"></span>
+          <span data-i18n="btnSettings">AI Settings</span>
+          <span id="settings-alert-dot" class="alert-dot hidden" title="API key not configured" data-i18n-title="alertNoKey"></span>
         </button>
       </div>
     </header>
@@ -71,15 +76,15 @@
               <span class="eyebrow-dot"></span>
               <span class="eyebrow">GHSUB / VIDEO LOCALIZATION STUDIO</span>
             </div>
-            <h1 class="hero-title">
-              Kéo thả video <em><span class="float-text">để Việt hóa?</span></em>
+            <h1 class="hero-title" data-i18n-html="heroTitleHtml">
+              Drop a video <em><span class="float-text">to localize?</span></em>
             </h1>
-            <p class="hero-desc">Tự nhận diện phụ đề gốc, xóa hardsub bằng AI, dịch chuẩn ngữ cảnh giữ tên riêng &amp; lồng tiếng giọng Việt tự nhiên.</p>
+            <p class="hero-desc" data-i18n="heroDesc">Auto-detect source subtitles, remove hardsubs &amp; corner watermarks with AI, translate in context while preserving proper nouns, and dub with natural or cloned voices.</p>
           </div>
           <div class="hero-actions">
             <button id="btn-welcome-pick" class="btn btn-primary btn-lg">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M4 15.5v2A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Chọn video từ máy
+              <span data-i18n="btnWelcomePick">Choose Video File</span>
             </button>
           </div>
         </div>
@@ -95,8 +100,8 @@
             </div>
             <div>
               <div class="dropzone-kicker">DRAG &amp; DROP WORKSPACE</div>
-              <h2>Thả file video trực tiếp vào đây</h2>
-              <p class="dropzone-hint">Hỗ trợ MP4, MKV, MOV, WebM, AVI • Giữ nguyên chất lượng gốc • Xuất kèm file .SRT</p>
+              <h2 data-i18n="dropzoneHeading">Drop your video file directly here</h2>
+              <p class="dropzone-hint" data-i18n="dropzoneHint">Supports MP4, MKV, MOV, WebM, AVI • Preserves original quality • Exports companion .SRT</p>
             </div>
           </div>
           <div class="dropzone-formats">
@@ -114,24 +119,24 @@
               <span class="cap-num">#01</span>
               <span class="cap-eyebrow">SUB REMOVAL</span>
             </div>
-            <h3>Xóa sub gốc thông minh</h3>
-            <p>Tự phát hiện Softsub &amp; Hardsub ở vùng dưới. Hỗ trợ xóa nhanh (Delogo / Blur / Band) hoặc tái tạo nền bằng <strong>LaMa AI</strong>.</p>
+            <h3 data-i18n="cap1Title">Smart Sub &amp; Watermark Removal</h3>
+            <p data-i18n-html="cap1DescHtml">Auto-detects Softsubs, bottom Hardsubs &amp; corner watermarks. Supports fast cleanup (Delogo / Blur / Band) or clean background rebuild via <strong>LaMa AI</strong>.</p>
           </div>
           <div class="bento cap-card">
             <div class="cap-head">
               <span class="cap-num">#02</span>
               <span class="cap-eyebrow">3 AI MODES</span>
             </div>
-            <h3>Việt hóa chuẩn ngữ cảnh</h3>
-            <p>Đầy đủ <strong>Offline 100%</strong>, <strong>Groq Free</strong> siêu tiết kiệm token và <strong>Gemini</strong> — dịch ý sang ý, giữ nguyên tên riêng quốc tế.</p>
+            <h3 data-i18n="cap2Title">Context-Aware Localization</h3>
+            <p data-i18n-html="cap2DescHtml">Includes <strong>100% Offline</strong>, token-saving <strong>Groq Free</strong>, and <strong>Gemini 3.8 / 3.x</strong> — meaning-for-meaning translation keeping proper nouns intact.</p>
           </div>
           <div class="bento cap-card">
             <div class="cap-head">
               <span class="cap-num">#03</span>
               <span class="cap-eyebrow">VOICE CLONING &amp; DUB</span>
             </div>
-            <h3>Lồng tiếng Việt / Anh &amp; Clone giọng gốc</h3>
-            <p>Hỗ trợ 20 giọng <strong>Việt / Anh</strong> có sẵn, <strong>Clone Local RTX miễn phí 100%</strong> (Seed-VC) và <strong>Clone API</strong> (Fish Audio / ElevenLabs) giữ nguyên accent gốc.</p>
+            <h3 data-i18n="cap3Title">EN / VI Dubbing &amp; Voice Cloning</h3>
+            <p data-i18n-html="cap3DescHtml">20 built-in <strong>EN / VI</strong> neural voices, <strong>100% free Local RTX Cloning</strong> (Seed-VC), and <strong>API Cloning</strong> (Fish Audio / ElevenLabs) preserving original accent.</p>
           </div>
         </div>
       </div>
@@ -150,7 +155,7 @@
             </div>
             <span id="file-specs" class="file-specs">1920×1080 • 00:00</span>
           </div>
-          <div id="detection-badge" class="detect-pill detect-idle">Chưa phân tích</div>
+          <div id="detection-badge" class="detect-pill detect-idle" data-i18n="detectIdle">Not analyzed</div>
         </div>
 
         <!-- Video Preview Stage -->
@@ -159,7 +164,7 @@
           <div id="video-overlay" class="video-overlay">
             <!-- Draggable Hardsub ROI Box -->
             <div id="roi-box" class="roi-box hidden">
-              <div class="roi-label">Vùng xóa sub gốc (kéo để chỉnh)</div>
+              <div class="roi-label" data-i18n="roiLabel">Hardsub Removal Area (drag to adjust)</div>
               <div class="roi-handle nw" data-handle="nw"></div>
               <div class="roi-handle ne" data-handle="ne"></div>
               <div class="roi-handle sw" data-handle="sw"></div>
@@ -167,7 +172,7 @@
             </div>
             <!-- Draggable Watermark ROI Box -->
             <div id="wm-roi-box" class="wm-roi-box hidden">
-              <div class="wm-roi-label">Vùng Watermark (kéo để chỉnh)</div>
+              <div class="wm-roi-label" data-i18n="wmRoiLabel">Watermark Area (drag to adjust)</div>
               <div class="wm-roi-handle nw" data-wm-handle="nw"></div>
               <div class="wm-roi-handle ne" data-wm-handle="ne"></div>
               <div class="wm-roi-handle sw" data-wm-handle="sw"></div>
@@ -178,7 +183,7 @@
               <span class="live-wm-dot" aria-hidden="true"></span>
               <span id="live-wm-text">ZuuSub</span>
             </div>
-            <!-- Live Vietnamese Subtitle Preview -->
+            <!-- Live Subtitle Preview -->
             <div id="live-sub-wrap" class="live-sub-wrap">
               <div id="live-sub-text" class="live-sub-text hidden"></div>
             </div>
@@ -192,71 +197,72 @@
               <span class="cap-num">#02</span>
               <span class="eyebrow">AI ANALYSIS &amp; LOCALIZATION</span>
             </div>
-            <div class="target-lang-bar" title="Chọn ngôn ngữ đầu ra cho phụ đề & lồng tiếng">
-              <span class="target-lang-label">Đầu ra:</span>
-              <div id="target-lang-switch" class="seg-switch seg-switch-sm" role="group" aria-label="Chọn ngôn ngữ đích">
+            <div class="target-lang-bar" title="Choose output language for subtitles & dubbing" data-i18n-title="targetLangTitle">
+              <span class="target-lang-label" data-i18n="targetLangLabel">Output:</span>
+              <div id="target-lang-switch" class="seg-switch seg-switch-sm" role="group" aria-label="Choose target output language" data-i18n-aria-label="targetLangAria">
                 <span id="target-lang-pill" class="seg-selected-pill" aria-hidden="true"></span>
-                <button type="button" id="btn-lang-vi" class="seg-btn active" data-lang="vi">Tiếng Việt</button>
-                <button type="button" id="btn-lang-en" class="seg-btn" data-lang="en">Tiếng Anh</button>
+                <button type="button" id="btn-lang-vi" class="seg-btn active" data-lang="vi" data-i18n="targetLangVi">Vietnamese</button>
+                <button type="button" id="btn-lang-en" class="seg-btn" data-lang="en" data-i18n="targetLangEn">English</button>
               </div>
             </div>
           </div>
 
           <div class="panel-row-grid-3">
             <div class="field">
-              <label for="select-quick-provider">Chế độ AI (3 Mode)</label>
+              <label for="select-quick-provider" data-i18n="lblQuickProvider">AI Mode (3 Modes)</label>
               <select id="select-quick-provider">
-                <option value="offline">1. Offline 100% (Miễn phí, 0 key)</option>
-                <option value="groq">2. Groq API Free (Siêu tốc, 0 thẻ)</option>
-                <option value="gemini">3. Gemini API (Hình + tiếng)</option>
+                <option value="offline" data-i18n="optProviderOffline">1. 100% Offline (Free, 0 key)</option>
+                <option value="groq" data-i18n="optProviderGroq">2. Groq API Free (Fast, no card)</option>
+                <option value="gemini" data-i18n="optProviderGemini">3. Gemini API (Vision + Audio)</option>
               </select>
             </div>
             <div class="field">
-              <label for="select-force-mode">Nhận diện sub gốc</label>
+              <label for="select-force-mode" data-i18n="lblForceMode">Source Sub Detection</label>
               <select id="select-force-mode">
-                <option value="auto">Tự động phát hiện</option>
-                <option value="hardsub">Ép đọc Hardsub dưới</option>
-                <option value="audio">Ép nghe giọng nói</option>
+                <option value="auto" data-i18n="optForceAuto">Auto Detect</option>
+                <option value="hardsub" data-i18n="optForceHardsub">Force Bottom Hardsub OCR</option>
+                <option value="audio" data-i18n="optForceAudio">Force Speech Recognition</option>
               </select>
             </div>
             <div class="field">
-              <label for="select-tone">Phong cách dịch Việt</label>
+              <label for="select-tone" data-i18n="lblTone">Translation Style</label>
               <select id="select-tone">
-                <option value="natural">Đời thường (Chuẩn xưng hô)</option>
-                <option value="cinema">Phim ảnh / Drama</option>
-                <option value="historical">Cổ trang / Kiếm hiệp</option>
-                <option value="vlog">Review / Vlog / Douyin</option>
-                <option value="anime">Anime / Hoạt hình</option>
-                <option value="formal">Tài liệu / Bản tin VTV</option>
+                <option value="natural" data-i18n="optToneNatural">Natural Conversational</option>
+                <option value="cinema" data-i18n="optToneCinema">Cinema / Drama</option>
+                <option value="historical" data-i18n="optToneHistorical">Historical / Wuxia</option>
+                <option value="vlog" data-i18n="optToneVlog">Review / Vlog / Shorts</option>
+                <option value="anime" data-i18n="optToneAnime">Anime / Animation</option>
+                <option value="formal" data-i18n="optToneFormal">Documentary / Broadcast News</option>
               </select>
             </div>
           </div>
 
           <div class="field">
-            <label for="input-context">Ghi chú ngữ cảnh &amp; xưng hô (tùy chọn — giúp AI Việt hóa sắc nét hơn)</label>
+            <label for="input-context" data-i18n="lblContext">Context &amp; speaker notes (optional — helps AI localize accurately)</label>
             <input
               id="input-context"
               type="text"
-              placeholder="VD: MC nam dẫn bản tin về CEO NVIDIA Jensen Huang; hoặc 2 bạn thân xưng cậu/tớ..."
+              placeholder="e.g. Tech anchor covering NVIDIA CEO Jensen Huang; or two close friends chatting..."
+              data-i18n-placeholder="phContext"
             />
           </div>
 
           <div class="analyze-actions">
             <button id="btn-analyze" class="btn btn-primary">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-              Phân tích &amp; Tạo Sub Tiếng Việt
+              Analyze &amp; Generate Vietnamese Subs
             </button>
-            <button id="btn-cancel-analyze" class="btn btn-danger hidden" title="Dừng quá trình đang xử lý">
-              Dừng
+            <button id="btn-cancel-analyze" class="btn btn-danger hidden" title="Stop active task" data-i18n-title="btnCancelTitle" data-i18n="btnStop">
+              Stop
             </button>
-            <button id="btn-retranslate" class="btn btn-secondary hidden" title="Dịch lại bản dịch hiện tại theo phong cách & ngữ cảnh mới mà không cần tải lại video">
-              Dịch lại ngữ cảnh
+            <button id="btn-retranslate" class="btn btn-secondary hidden" title="Retranslate current script with new style & context without reloading video" data-i18n-title="btnRetranslateTitle" data-i18n="btnRetranslate">
+              Retranslate Context
             </button>
           </div>
 
           <div id="analyze-progress" class="progress-box hidden">
             <div class="progress-top">
-              <span id="analyze-progress-text">Đang xử lý...</span>
+              <span id="analyze-progress-text" data-i18n="progressProcessing">Processing...</span>
               <span id="analyze-progress-pct">0%</span>
             </div>
             <div class="progress-track">
@@ -266,7 +272,7 @@
 
           <div id="analyze-error-box" class="error-banner hidden">
             <div class="error-banner-text" id="analyze-error-text"></div>
-            <button type="button" id="btn-dismiss-analyze-err" class="icon-btn" title="Đóng">&times;</button>
+            <button type="button" id="btn-dismiss-analyze-err" class="icon-btn" title="Close" data-i18n-title="btnClose">&times;</button>
           </div>
 
           <div id="context-summary-box" class="context-summary hidden"></div>
@@ -277,24 +283,24 @@
           <div id="studio-tabs-header" class="tabs-header">
             <span id="tabs-ghost-pill" class="ghost-pill" aria-hidden="true"></span>
             <span id="tabs-selected-pill" class="selected-pill" aria-hidden="true"></span>
-            <button class="tab-btn active" data-tab="tab-removal">Xóa Sub Gốc</button>
+            <button class="tab-btn active" data-tab="tab-removal"><span data-i18n="tabRemoval">Remove Sub</span></button>
             <button class="tab-btn" data-tab="tab-watermark">
-              Watermark
+              <span data-i18n="tabWatermark">Watermark</span>
               <span id="wm-active-dot" class="tab-dot hidden"></span>
             </button>
             <button class="tab-btn" data-tab="tab-dubbing">
-              <span id="tab-dubbing-label">Lồng tiếng &amp; Clone</span>
+              <span id="tab-dubbing-label" data-i18n="tabDubbing">Dubbing &amp; Clone</span>
               <span id="dub-active-dot" class="tab-dot hidden"></span>
             </button>
-            <button class="tab-btn" data-tab="tab-style">Giao diện Sub</button>
+            <button class="tab-btn" data-tab="tab-style"><span data-i18n="tabStyle">Sub Style</span></button>
           </div>
 
           <!-- Tab 1: Hardsub Removal -->
           <div id="tab-removal" class="tab-body active">
             <div class="switch-row">
               <div>
-                <div class="switch-title">Bật xóa phụ đề in cứng ở dưới video</div>
-                <div class="switch-desc">Tự bật khi phát hiện Hardsub. Kéo khung màu xanh trên video để chỉnh vùng cần xóa.</div>
+                <div class="switch-title" data-i18n="remSwitchTitle">Enable bottom hardsub removal</div>
+                <div class="switch-desc" data-i18n="remSwitchDesc">Auto-enabled when Hardsub is detected. Drag the blue box on the video to fine-tune the removal area.</div>
               </div>
               <label class="toggle">
                 <input id="chk-remove-hardsub" type="checkbox" />
@@ -307,49 +313,49 @@
                 <label class="mode-card" id="card-mode-fast">
                   <input type="radio" name="removalMode" value="fast" checked />
                   <div class="mode-card-head">
-                    <span class="mode-title">⚡ Chế độ Nhanh</span>
-                    <span class="mode-chip">Vài giây</span>
+                    <span class="mode-title" data-i18n="remFastTitle">⚡ Fast Mode</span>
+                    <span class="mode-chip" data-i18n="remFastChip">Seconds</span>
                   </div>
-                  <p>Làm mờ mượt (Delogo / Blur) hoặc phủ dải nền mờ gọn đẹp. Rất nhanh cho video ngắn &amp; Douyin.</p>
+                  <p data-i18n="remFastDesc">Smooth Delogo / Gaussian Blur or clean cinematic dark band. Ultra-fast for short clips &amp; Reels.</p>
                 </label>
 
                 <label class="mode-card" id="card-mode-ai">
                   <input type="radio" name="removalMode" value="ai" />
                   <div class="mode-card-head">
-                    <span class="mode-title">✨ Chế độ Đẹp (AI Inpainting)</span>
+                    <span class="mode-title" data-i18n="remAiTitle">✨ Quality Mode (AI Inpainting)</span>
                     <span class="mode-chip chip-ai">LaMa AI</span>
                   </div>
-                  <p>AI tách riêng nét chữ và tái tạo lại nền phía sau sạch sẽ, giữ nguyên độ nét xung quanh.</p>
+                  <p data-i18n="remAiDesc">AI isolates individual text strokes and reconstructs the background cleanly while preserving surrounding sharpness.</p>
                 </label>
               </div>
 
               <!-- Sub-options for Fast Mode -->
               <div id="fast-suboptions" class="suboptions-row">
                 <div class="field">
-                  <label for="select-fast-method">Kiểu xử lý nhanh</label>
+                  <label for="select-fast-method" data-i18n="lblFastMethod">Fast Cleanup Method</label>
                   <select id="select-fast-method">
-                    <option value="delogo">Delogo mượt (Tự nội suy màu nền xung quanh)</option>
-                    <option value="blur">Làm mờ mịn (Gaussian Blur vùng khung)</option>
-                    <option value="band">Phủ dải nền tối mờ toàn chiều ngang (Kiểu Douyin/TikTok)</option>
+                    <option value="delogo" data-i18n="optFastDelogo">Smooth Delogo (Auto-interpolates surrounding pixels)</option>
+                    <option value="blur" data-i18n="optFastBlur">Soft Blur (Gaussian Blur inside selection box)</option>
+                    <option value="band" data-i18n="optFastBand">Full-Width Dark Frosted Band (TikTok / Douyin style)</option>
                   </select>
                 </div>
-                <button id="btn-reset-roi" class="btn btn-ghost btn-sm">Đặt lại khung</button>
+                <button id="btn-reset-roi" class="btn btn-ghost btn-sm" data-i18n="btnResetBox">Reset Box</button>
               </div>
 
               <!-- Sub-options for AI Mode -->
               <div id="ai-suboptions" class="suboptions-row hidden">
                 <div class="field">
-                  <label for="select-ai-method">Thuật toán AI Inpainting</label>
+                  <label for="select-ai-method" data-i18n="lblAiMethod">AI Inpainting Algorithm</label>
                   <select id="select-ai-method">
-                    <option value="lama">LaMa AI Deep Inpainting (Đẹp nhất — tái tạo nền sạch)</option>
-                    <option value="opencv">OpenCV Telea Inpainting (Nhanh — không cần tải model)</option>
+                    <option value="lama" data-i18n="optAiLama">LaMa AI Deep Inpainting (Best quality — clean background rebuild)</option>
+                    <option value="opencv" data-i18n="optAiOpencv">OpenCV Telea Inpainting (Fast — no model download)</option>
                   </select>
                 </div>
                 <div class="field">
-                  <label for="select-ai-mask">Phạm vi xóa</label>
+                  <label for="select-ai-mask" data-i18n="lblAiMask">Removal Scope</label>
                   <select id="select-ai-mask">
-                    <option value="text">Chỉ xóa đúng nét chữ (Giữ nền tối đa — Khuyên dùng)</option>
-                    <option value="box">Xóa toàn bộ khung chữ nhật (Khi sub có nền đục)</option>
+                    <option value="text" data-i18n="optMaskText">Text Strokes Only (Preserves max background — Recommended)</option>
+                    <option value="box" data-i18n="optMaskBox">Entire Rectangle Box (When subtitles have an opaque bar)</option>
                   </select>
                 </div>
               </div>
@@ -360,8 +366,8 @@
           <div id="tab-watermark" class="tab-body">
             <div class="switch-row">
               <div>
-                <div class="switch-title">Bật xóa Watermark gốc (Auto Detect)</div>
-                <div class="switch-desc">Tự quét logo/chữ góc cố định (Bilibili, Douyin, kênh TV...) để xóa sạch. Kéo khung màu tím trên video để tinh chỉnh.</div>
+                <div class="switch-title" data-i18n="wmRemoveTitle">Enable Original Watermark Removal (Auto Detect)</div>
+                <div class="switch-desc" data-i18n="wmRemoveDesc">Auto-scans static corner logos/text (Bilibili, Douyin, TV bugs...) for clean removal. Drag the violet box on video to adjust.</div>
               </div>
               <label class="toggle">
                 <input id="chk-remove-watermark" type="checkbox" />
@@ -370,28 +376,28 @@
             </div>
 
             <div class="wm-detect-bar">
-              <div id="wm-detect-status" class="wm-status-text">Bấm "Tự quét Watermark" (hoặc Phân tích video) để tự tìm vị trí logo ở 4 góc.</div>
+              <div id="wm-detect-status" class="wm-status-text" data-i18n="wmStatusDefault">Click "Auto Detect" (or Analyze video) to automatically locate static logos across all 4 corners.</div>
               <button type="button" id="btn-scan-watermark" class="btn btn-secondary btn-sm">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg>
-                Tự quét Watermark
+                <span data-i18n="btnScanWm">Auto Detect</span>
               </button>
             </div>
 
             <div id="wm-remove-options" class="removal-options disabled">
               <div class="suboptions-row">
                 <div class="field">
-                  <label for="select-wm-method">Cách xóa Watermark</label>
+                  <label for="select-wm-method" data-i18n="lblWmMethod">Watermark Removal Method</label>
                   <select id="select-wm-method">
-                    <option value="delogo">Delogo mượt (Tự nội suy màu nền xung quanh — Nhanh)</option>
-                    <option value="blur">Làm mờ mịn (Gaussian Blur vùng watermark)</option>
+                    <option value="delogo" data-i18n="optWmDelogo">Smooth Delogo (Auto-interpolates surrounding background — Fast)</option>
+                    <option value="blur" data-i18n="optWmBlur">Soft Blur (Gaussian Blur over watermark region)</option>
                   </select>
                 </div>
-                <button type="button" id="btn-reset-wm-roi" class="btn btn-ghost btn-sm">Đặt lại khung</button>
+                <button type="button" id="btn-reset-wm-roi" class="btn btn-ghost btn-sm" data-i18n="btnResetBox">Reset Box</button>
               </div>
               <div class="style-toggles">
-                <label class="inline-check" title="Khi phát hiện từ 2 góc có watermark cùng lúc, tự xóa cả các vùng phụ">
+                <label class="inline-check" title="When watermarks are detected in 2+ corners simultaneously, remove secondary corner boxes too" data-i18n-title="chkWmRemoveAllTitle">
                   <input id="chk-wm-remove-all" type="checkbox" checked />
-                  <span>Xóa luôn các vùng watermark phụ phát hiện được</span>
+                  <span data-i18n="chkWmRemoveAll">Also remove secondary detected watermark corners</span>
                 </label>
               </div>
             </div>
@@ -400,8 +406,8 @@
 
             <div class="switch-row">
               <div>
-                <div class="switch-title">Thay bằng Watermark <strong>ZuuSub</strong></div>
-                <div class="switch-desc">Gắn logo thương hiệu sắc nét đè đúng vị trí watermark vừa xóa hoặc đặt ở góc tùy chọn (xem trước ngay trên video).</div>
+                <div class="switch-title" data-i18n-html="wmReplaceTitleHtml">Replace with <strong>ZuuSub</strong> Brand Watermark</div>
+                <div class="switch-desc" data-i18n="wmReplaceDesc">Place a crisp branded badge directly over the removed watermark or in any custom corner (live preview on video).</div>
               </div>
               <label class="toggle">
                 <input id="chk-replace-watermark" type="checkbox" />
@@ -412,36 +418,36 @@
             <div id="wm-replace-options" class="removal-options disabled">
               <div class="panel-row-grid">
                 <div class="field">
-                  <label for="input-wm-text">Chữ Watermark thay thế</label>
+                  <label for="input-wm-text" data-i18n="lblWmText">Replacement Watermark Text</label>
                   <input id="input-wm-text" type="text" value="ZuuSub" placeholder="ZuuSub" maxlength="32" />
                 </div>
                 <div class="field">
-                  <label for="select-wm-position">Vị trí đặt Watermark</label>
+                  <label for="select-wm-position" data-i18n="lblWmPos">Watermark Position</label>
                   <select id="select-wm-position">
-                    <option value="auto">Đè đúng chỗ watermark cũ (Khuyên dùng)</option>
-                    <option value="top-right">Góc trên phải</option>
-                    <option value="top-left">Góc trên trái</option>
-                    <option value="bottom-right">Góc dưới phải</option>
-                    <option value="bottom-left">Góc dưới trái</option>
+                    <option value="auto" data-i18n="optWmPosAuto">Replace removed watermark spot (Recommended)</option>
+                    <option value="top-right" data-i18n="optWmPosTR">Top Right</option>
+                    <option value="top-left" data-i18n="optWmPosTL">Top Left</option>
+                    <option value="bottom-right" data-i18n="optWmPosBR">Bottom Right</option>
+                    <option value="bottom-left" data-i18n="optWmPosBL">Bottom Left</option>
                   </select>
                 </div>
               </div>
 
               <div class="style-grid-3">
                 <div class="field">
-                  <label for="select-wm-style">Kiểu hiển thị</label>
+                  <label for="select-wm-style" data-i18n="lblWmStyle">Badge Style</label>
                   <select id="select-wm-style">
-                    <option value="pill">Huy hiệu kính mờ (Glass Pill)</option>
-                    <option value="clean">Chữ trắng nổi bóng đổ</option>
-                    <option value="minimal">Chữ mờ tinh tế</option>
+                    <option value="pill" data-i18n="optWmStylePill">Frosted Glass Pill</option>
+                    <option value="clean" data-i18n="optWmStyleClean">Crisp White + Drop Shadow</option>
+                    <option value="minimal" data-i18n="optWmStyleMinimal">Subtle Minimal Text</option>
                   </select>
                 </div>
                 <div class="field">
-                  <label for="wm-scale">Kích thước: <strong id="wm-scale-val">1.0x</strong></label>
+                  <label for="wm-scale"><span data-i18n="lblWmScale">Scale:</span> <strong id="wm-scale-val">1.0x</strong></label>
                   <input id="wm-scale" type="range" min="0.6" max="1.8" step="0.1" value="1.0" />
                 </div>
                 <div class="field">
-                  <label for="wm-opacity">Độ rõ: <strong id="wm-opacity-val">88%</strong></label>
+                  <label for="wm-opacity"><span data-i18n="lblWmOpacity">Opacity:</span> <strong id="wm-opacity-val">88%</strong></label>
                   <input id="wm-opacity" type="range" min="30" max="100" step="5" value="88" />
                 </div>
               </div>
@@ -452,8 +458,8 @@
           <div id="tab-dubbing" class="tab-body">
             <div class="switch-row">
               <div>
-                <div class="switch-title" id="dub-switch-title">Bật lồng tiếng AI (Tiếng Việt / Tiếng Anh)</div>
-                <div class="switch-desc">Chọn giọng có sẵn miễn phí, Clone chất giọng gốc Local bằng GPU RTX, hoặc Clone API giữ nguyên accent ngoại quốc.</div>
+                <div class="switch-title" id="dub-switch-title" data-i18n="dubSwitchTitleDefault">Enable AI Voice Dubbing (EN / VI)</div>
+                <div class="switch-desc" data-i18n="dubSwitchDesc">Pick free built-in neural voices, 100% free Local RTX voice cloning, or Cloud API cloning preserving original accent.</div>
               </div>
               <label class="toggle">
                 <input id="chk-enable-dub" type="checkbox" />
@@ -464,60 +470,60 @@
             <div id="dub-options-wrap" class="removal-options disabled">
               <!-- Sliding 3-Mode Voice Source Selector -->
               <div class="voice-mode-bar">
-                <div id="voice-mode-switch" class="seg-switch seg-switch-full" role="group" aria-label="Chọn nguồn giọng nói">
+                <div id="voice-mode-switch" class="seg-switch seg-switch-full" role="group" aria-label="Choose voice source" data-i18n-aria-label="voiceModeAria">
                   <span id="voice-mode-pill" class="seg-selected-pill" aria-hidden="true"></span>
-                  <button type="button" class="seg-btn active" data-vmode="preset">Giọng có sẵn</button>
-                  <button type="button" class="seg-btn" data-vmode="clone_local">Clone Local (RTX)</button>
-                  <button type="button" class="seg-btn" data-vmode="clone_api">Clone API (Accent)</button>
+                  <button type="button" class="seg-btn active" data-vmode="preset" data-i18n="vmodePreset">Preset Voices</button>
+                  <button type="button" class="seg-btn" data-vmode="clone_local" data-i18n="vmodeCloneLocal">Local Clone (RTX)</button>
+                  <button type="button" class="seg-btn" data-vmode="clone_api" data-i18n="vmodeCloneApi">API Clone (Accent)</button>
                 </div>
               </div>
 
               <!-- Sub-panel 1: Preset Neural Voices (Free Edge TTS VI/EN) -->
               <div id="dub-preset-panel" class="voice-subpanel">
                 <div class="dub-top-row">
-                  <div id="gender-switch" class="gender-switch" role="group" aria-label="Chọn giới tính giọng đọc">
+                  <div id="gender-switch" class="gender-switch" role="group" aria-label="Choose voice gender" data-i18n-aria-label="genderAria">
                     <span id="gender-selected-pill" class="gender-selected-pill" aria-hidden="true"></span>
-                    <button type="button" id="btn-gender-male" class="gender-btn active" data-gender="male">Giọng Nam</button>
-                    <button type="button" id="btn-gender-female" class="gender-btn" data-gender="female">Giọng Nữ</button>
+                    <button type="button" id="btn-gender-male" class="gender-btn active" data-gender="male" data-i18n="genderMale">Male Voice</button>
+                    <button type="button" id="btn-gender-female" class="gender-btn" data-gender="female" data-i18n="genderFemale">Female Voice</button>
                   </div>
                   <button type="button" id="btn-preview-voice" class="btn btn-secondary btn-sm">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><polygon points="6,4 20,12 6,20" fill="currentColor"/></svg>
-                    Nghe thử giọng
+                    <span data-i18n="btnPreviewVoice">Preview Voice</span>
                   </button>
                 </div>
 
                 <div class="field">
-                  <label for="select-voice-preset" id="label-voice-preset">Phong cách giọng đọc</label>
+                  <label for="select-voice-preset" id="label-voice-preset" data-i18n="lblVoicePresetDefault">Voice Style</label>
                   <select id="select-voice-preset"></select>
                 </div>
               </div>
 
-              <!-- Sub-panel 2: Local GPU Seed-VC Voice Cloning (Free Forever on RTX 5050) -->
+              <!-- Sub-panel 2: Local GPU Seed-VC Voice Cloning (Free Forever on RTX GPU) -->
               <div id="dub-clone-local-panel" class="voice-subpanel hidden">
                 <div class="clone-info-banner">
                   <div>
-                    <strong id="clone-local-gpu-badge">Seed-VC Local • Miễn phí 100% trên GPU RTX</strong>
-                    <p>Tự trích 10s giọng gốc trong video → giữ chất giọng &amp; độ trầm bổng nhân vật, phát âm chuẩn dấu 100%.</p>
+                    <strong id="clone-local-gpu-badge" data-i18n="cloneLocalBadgeDefault">Seed-VC Local • 100% Free on RTX GPU</strong>
+                    <p data-i18n="cloneLocalDesc">Auto-extracts 10s of clean source speech → preserves vocal timbre &amp; intonation with accurate target pronunciation.</p>
                   </div>
                   <button type="button" id="btn-preview-clone-local" class="btn btn-secondary btn-sm">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><polygon points="6,4 20,12 6,20" fill="currentColor"/></svg>
-                    Nghe thử Clone
+                    <span data-i18n="btnPreviewClone">Preview Clone</span>
                   </button>
                 </div>
                 <div class="panel-row-grid">
                   <div class="field">
-                    <label for="select-clone-steps">Chất lượng Seed-VC</label>
+                    <label for="select-clone-steps" data-i18n="lblCloneSteps">Seed-VC Quality</label>
                     <select id="select-clone-steps">
-                      <option value="12">Nhanh (12 bước — tốc độ cao)</option>
-                      <option value="20" selected>Cân bằng (20 bước — Khuyên dùng)</option>
-                      <option value="30">Studio (30 bước — mượt &amp; giống nhất)</option>
+                      <option value="12" data-i18n="optClone12">Fast (12 steps — high speed)</option>
+                      <option value="20" selected data-i18n="optClone20">Balanced (20 steps — Recommended)</option>
+                      <option value="30" data-i18n="optClone30">Studio (30 steps — smoothest &amp; closest match)</option>
                     </select>
                   </div>
                   <div class="field">
-                    <label for="select-clone-base-gender">Âm vực gốc nhân vật</label>
+                    <label for="select-clone-base-gender" data-i18n="lblCloneGender">Source Speaker Pitch</label>
                     <select id="select-clone-base-gender">
-                      <option value="male">Giọng gốc Nam (Trầm / Trung)</option>
-                      <option value="female">Giọng gốc Nữ (Cao / Thanh)</option>
+                      <option value="male" data-i18n="optCloneMale">Male Source Voice (Deep / Mid)</option>
+                      <option value="female" data-i18n="optCloneFemale">Female Source Voice (Bright / High)</option>
                     </select>
                   </div>
                 </div>
@@ -527,67 +533,67 @@
               <div id="dub-clone-api-panel" class="voice-subpanel hidden">
                 <div class="clone-info-banner clone-info-accent">
                   <div>
-                    <strong>Clone xuyên ngôn ngữ — Giữ nguyên Accent ngoại quốc</strong>
-                    <p>Giữ cả chất giọng lẫn âm hưởng accent gốc (VD: giọng người Trung nói Tiếng Việt / Tiếng Anh rất tự nhiên).</p>
+                    <strong data-i18n="cloneApiTitle">Cross-Lingual Cloning — Preserves Foreign Accent</strong>
+                    <p data-i18n="cloneApiDesc">Keeps both vocal identity and native accent nuances (e.g. Chinese speaker speaking English / Vietnamese naturally).</p>
                   </div>
                   <button type="button" id="btn-preview-clone-api" class="btn btn-secondary btn-sm">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><polygon points="6,4 20,12 6,20" fill="currentColor"/></svg>
-                    Nghe thử API
+                    <span data-i18n="btnPreviewApi">Preview API</span>
                   </button>
                 </div>
                 <div class="suboptions-row">
                   <div class="field">
-                    <label for="select-clone-api-provider">Dịch vụ Clone API</label>
+                    <label for="select-clone-api-provider" data-i18n="lblCloneApiProvider">Voice Cloning API Provider</label>
                     <select id="select-clone-api-provider">
-                      <option value="fish">Fish Audio (Có gói Free s2.1-pro-free — Khuyên dùng)</option>
-                      <option value="elevenlabs">ElevenLabs (Multilingual v2 — Giữ accent sâu)</option>
+                      <option value="fish" data-i18n="optCloneFish">Fish Audio (Free s2.1-pro-free tier — Recommended)</option>
+                      <option value="elevenlabs" data-i18n="optCloneEleven">ElevenLabs (Multilingual v2 — Deep accent preservation)</option>
                     </select>
                   </div>
-                  <button type="button" id="btn-open-clone-keys" class="btn btn-ghost btn-sm">Nhập API Key</button>
+                  <button type="button" id="btn-open-clone-keys" class="btn btn-ghost btn-sm" data-i18n="btnApiKeys">API Keys</button>
                 </div>
               </div>
 
               <!-- Shared Reference Audio Window (Only visible in Clone Local & Clone API) -->
               <div id="dub-clone-ref-row" class="panel-row-grid hidden">
                 <div class="field">
-                  <label for="dub-ref-start">Mẫu giọng từ giây (để trống = tự tìm 10s sạch nhất)</label>
-                  <input id="dub-ref-start" type="text" placeholder="Tự động (VD: 5)" />
+                  <label for="dub-ref-start" data-i18n="lblRefStart">Voice sample start sec (blank = auto-find cleanest 10s)</label>
+                  <input id="dub-ref-start" type="text" placeholder="Auto (e.g. 5)" data-i18n-placeholder="phRefStart" />
                 </div>
                 <div class="field">
-                  <label for="dub-ref-end">Đến giây (tối đa 15s)</label>
-                  <input id="dub-ref-end" type="text" placeholder="Tự động (VD: 15)" />
+                  <label for="dub-ref-end" data-i18n="lblRefEnd">End sec (max 15s)</label>
+                  <input id="dub-ref-end" type="text" placeholder="Auto (e.g. 15)" data-i18n-placeholder="phRefEnd" />
                 </div>
               </div>
 
               <div class="style-grid-3">
                 <div class="field">
-                  <label for="dub-rate">Tốc độ: <strong id="dub-rate-val">0%</strong></label>
+                  <label for="dub-rate"><span data-i18n="lblDubRate">Speed:</span> <strong id="dub-rate-val">0%</strong></label>
                   <input id="dub-rate" type="range" min="-20" max="30" step="2" value="0" />
                 </div>
                 <div class="field">
-                  <label for="dub-pitch">Cao độ: <strong id="dub-pitch-val">0Hz</strong></label>
+                  <label for="dub-pitch"><span data-i18n="lblDubPitch">Pitch:</span> <strong id="dub-pitch-val">0Hz</strong></label>
                   <input id="dub-pitch" type="range" min="-15" max="15" step="1" value="0" />
                 </div>
                 <div class="field">
-                  <label for="dub-orig-vol">Giọng/nền gốc: <strong id="dub-orig-vol-val">Tắt hẳn (0%)</strong></label>
+                  <label for="dub-orig-vol"><span data-i18n="lblDubOrigVol">Original audio:</span> <strong id="dub-orig-vol-val">Muted (0%)</strong></label>
                   <input id="dub-orig-vol" type="range" min="0" max="50" step="2" value="0" />
                 </div>
               </div>
 
               <div class="style-toggles">
-                <label class="inline-check" title="Tự căn tốc độ neural & mượn khoảng lặng để khớp nhịp tự nhiên, tránh tua nhanh">
+                <label class="inline-check" title="Auto-adjusts neural pace & borrows silence gaps to stay in sync without chipmunk speedups" data-i18n-title="chkAutoSyncTitle">
                   <input id="dub-auto-sync" type="checkbox" checked />
-                  <span>Tự khớp nhịp tự nhiên (Auto Sync)</span>
+                  <span data-i18n="chkAutoSync">Natural Auto Sync</span>
                 </label>
-                <label class="inline-check" title="Bỏ tick nếu chỉ muốn lồng tiếng mà không hiện chữ phụ đề">
+                <label class="inline-check" title="Uncheck if you want dubbing audio only without burned-in subtitles" data-i18n-title="chkBurnSubsTitle">
                   <input id="dub-burn-subs" type="checkbox" checked />
-                  <span id="label-burn-subs">Vẫn gắn chữ Sub Việt</span>
+                  <span id="label-burn-subs" data-i18n="burnSubsVi">Also burn Vietnamese subtitles</span>
                 </label>
               </div>
 
               <div class="dub-action-bar">
-                <span id="dub-track-status" class="muted">Bật mục này rồi bấm Phân tích để tự tạo giọng nghe ngay trên video.</span>
-                <button type="button" id="btn-build-dub" class="btn btn-secondary btn-sm hidden">Tạo lại giọng</button>
+                <span id="dub-track-status" class="muted" data-i18n="dubStatusDefault">Enable this and click Analyze to auto-generate dubbing audio right on the video.</span>
+                <button type="button" id="btn-build-dub" class="btn btn-secondary btn-sm hidden" data-i18n="btnRebuildVoice">Rebuild Voice</button>
               </div>
 
               <audio id="voice-preview-audio" class="hidden"></audio>
@@ -595,34 +601,34 @@
             </div>
           </div>
 
-          <!-- Tab 3: Subtitle Styling -->
+          <!-- Tab 4: Subtitle Styling -->
           <div id="tab-style" class="tab-body">
             <div class="style-grid">
               <div class="field">
-                <label for="style-font">Font chữ Tiếng Việt</label>
+                <label for="style-font" data-i18n="lblStyleFont">Subtitle Font</label>
                 <select id="style-font">
-                  <option value="Segoe UI">Segoe UI (Sắc nét mặc định Windows)</option>
+                  <option value="Segoe UI" data-i18n="optFontSegoe">Segoe UI (Crisp Windows default)</option>
                   <option value="Arial">Arial</option>
                   <option value="Tahoma">Tahoma</option>
                   <option value="Verdana">Verdana</option>
-                  <option value="Georgia">Georgia (Phong cách phim)</option>
+                  <option value="Georgia" data-i18n="optFontGeorgia">Georgia (Cinema style)</option>
                 </select>
               </div>
               <div class="field">
-                <label for="style-size">Cỡ chữ: <strong id="style-size-val">28</strong></label>
+                <label for="style-size"><span data-i18n="lblStyleSize">Font Size:</span> <strong id="style-size-val">28</strong></label>
                 <input id="style-size" type="range" min="18" max="46" value="28" />
               </div>
               <div class="field">
-                <label for="style-margin">Độ cao từ đáy: <strong id="style-margin-val">34</strong>px</label>
+                <label for="style-margin"><span data-i18n="lblStyleMargin">Bottom Margin:</span> <strong id="style-margin-val">34</strong>px</label>
                 <input id="style-margin" type="range" min="12" max="140" value="34" />
               </div>
               <div class="field color-pair">
                 <div>
-                  <label for="style-color">Màu chữ</label>
+                  <label for="style-color" data-i18n="lblStyleColor">Text Color</label>
                   <input id="style-color" type="color" value="#FFFFFF" />
                 </div>
                 <div>
-                  <label for="style-outline">Màu viền</label>
+                  <label for="style-outline" data-i18n="lblStyleOutline">Outline Color</label>
                   <input id="style-outline" type="color" value="#0B0E14" />
                 </div>
               </div>
@@ -630,11 +636,11 @@
             <div class="style-toggles">
               <label class="inline-check">
                 <input id="style-bold" type="checkbox" checked />
-                <span>Chữ in đậm</span>
+                <span data-i18n="chkStyleBold">Bold text</span>
               </label>
               <label class="inline-check">
                 <input id="style-box" type="checkbox" />
-                <span>Bật hộp nền mờ sau chữ Tiếng Việt</span>
+                <span data-i18n="chkStyleBox">Enable frosted background box behind subtitles</span>
               </label>
             </div>
           </div>
@@ -647,13 +653,13 @@
           <div class="editor-title-wrap">
             <div class="editor-title-row">
               <span class="cap-num">#03</span>
-              <h2 id="editor-heading">Kịch bản <em>Tiếng Việt</em></h2>
+              <h2 id="editor-heading">Vietnamese <em>Script</em></h2>
             </div>
-            <span id="sub-count" class="sub-count">0 câu thoại</span>
+            <span id="sub-count" class="sub-count">0 lines</span>
           </div>
           <div class="editor-header-actions">
-            <button id="btn-add-line" class="btn btn-ghost btn-sm">+ Thêm câu</button>
-            <button id="btn-export-srt" class="btn btn-ghost btn-sm" disabled>Xuất .SRT</button>
+            <button id="btn-add-line" class="btn btn-ghost btn-sm" data-i18n="btnAddLine">+ Add Line</button>
+            <button id="btn-export-srt" class="btn btn-ghost btn-sm" disabled data-i18n="btnExportSrt">Export .SRT</button>
           </div>
         </div>
 
@@ -662,8 +668,8 @@
             <div class="empty-icon" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h10M4 18h13" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
             </div>
-            <p>Chưa có lời thoại nào</p>
-            <span>Nhấn <strong>Phân tích &amp; Tạo Sub Tiếng Việt</strong> ở cột bên trái để AI tự nhận diện, Việt hóa chuẩn ngữ cảnh &amp; giữ tên riêng.</span>
+            <p data-i18n="emptyTitle">No subtitles yet</p>
+            <span>Click <strong>Analyze &amp; Generate Vietnamese Subs</strong> on the left to auto-detect speech or hardsubs and translate in context.</span>
           </div>
         </div>
 
@@ -671,10 +677,10 @@
         <div class="export-bar">
           <div id="export-progress" class="progress-box hidden">
             <div class="progress-top">
-              <span id="export-progress-text">Đang xuất video...</span>
+              <span id="export-progress-text" data-i18n="exportProgressDefault">Exporting video...</span>
               <div style="display:flex;align-items:center;gap:8px;">
                 <span id="export-progress-pct">0%</span>
-                <button type="button" id="btn-cancel-export" class="btn btn-danger btn-sm hidden">Dừng</button>
+                <button type="button" id="btn-cancel-export" class="btn btn-danger btn-sm hidden" data-i18n="btnStop">Stop</button>
               </div>
             </div>
             <div class="progress-track">
@@ -683,18 +689,18 @@
           </div>
 
           <div id="export-done-banner" class="export-done hidden">
-            <span id="export-done-text">Đã xuất video thành công!</span>
-            <button id="btn-open-output-folder" class="btn btn-ghost btn-sm">Mở thư mục</button>
+            <span id="export-done-text" data-i18n="exportDoneDefault">Video exported successfully!</span>
+            <button id="btn-open-output-folder" class="btn btn-ghost btn-sm" data-i18n="btnOpenFolder">Open Folder</button>
           </div>
 
           <div class="export-bar-row">
             <label class="inline-check">
               <input id="chk-save-srt" type="checkbox" checked />
-              <span id="label-save-srt">Lưu kèm .vi.srt</span>
+              <span id="label-save-srt" data-i18n="saveSrtVi">Also save .vi.srt</span>
             </label>
             <button id="btn-export-video" class="btn btn-primary btn-export" disabled>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 19h14M12 4v11m0 0-4-4m4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Xuất Video Sub Việt (.MP4)
+              Export VI Sub Video (.MP4)
             </button>
           </div>
         </div>
@@ -704,7 +710,7 @@
     <!-- Full-Window Drag Overlay -->
     <div id="global-drop-overlay" class="global-drop-overlay hidden">
       <div class="global-drop-box">
-        <h3>Thả video để mở trong <em>GHSub Studio</em></h3>
+        <h3 data-i18n-html="dropOverlayHtml">Drop video to open in <em>GHSub Studio</em></h3>
         <p>MP4, MKV, MOV, WebM, AVI</p>
       </div>
     </div>
@@ -715,34 +721,34 @@
         <div class="modal-header">
           <div>
             <span class="eyebrow">WORKSPACE PREFERENCES</span>
-            <h2>Cài đặt AI &amp; <em>Engine</em></h2>
+            <h2 data-i18n-html="settingsTitleHtml">AI &amp; <em>Engine</em> Settings</h2>
           </div>
-          <button id="btn-close-settings" class="icon-btn" aria-label="Đóng">&times;</button>
+          <button id="btn-close-settings" class="icon-btn" aria-label="Close" data-i18n-aria-label="btnClose">&times;</button>
         </div>
 
         <div class="modal-body">
           <div class="settings-section">
-            <h3>1. Chọn chế độ AI nhận diện &amp; Việt hóa (3 Mode)</h3>
+            <h3 data-i18n="settingsSec1">1. Choose AI Recognition &amp; Localization Mode (3 Modes)</h3>
             <div class="provider-tabs">
               <label class="provider-option">
                 <input type="radio" name="provider" value="offline" checked />
                 <div>
-                  <strong>Mode 1: Offline 100% — Miễn phí, không cần API Key <span class="free-tag">FREE</span></strong>
-                  <span>Chạy ngay trên máy bằng Whisper Offline + RapidOCR đọc hardsub + Ollama Local LLM (hoặc tự dự phòng dịch miễn phí).</span>
+                  <strong data-i18n-html="mode1TitleHtml">Mode 1: 100% Offline — Free, Zero API Key <span class="free-tag">FREE</span></strong>
+                  <span data-i18n="mode1Desc">Runs locally using Offline Whisper + RapidOCR hardsub reader + Ollama Local LLM (with automatic free fallback).</span>
                 </div>
               </label>
               <label class="provider-option">
                 <input type="radio" name="provider" value="groq" />
                 <div>
-                  <strong>Mode 2: Groq API Free — Không cần thẻ, siêu tốc &amp; tiết kiệm token <span class="free-tag">FREE</span></strong>
-                  <span>RapidOCR phát hiện sub trên máy (0 quota) + Groq Whisper Large v3 + Qwen 3.8 27B / GPT-OSS 120B dịch siêu mượt.</span>
+                  <strong data-i18n-html="mode2TitleHtml">Mode 2: Groq API Free — No Card, Ultra-Fast &amp; Token-Efficient <span class="free-tag">FREE</span></strong>
+                  <span data-i18n="mode2Desc">Local RapidOCR detection (0 quota) + Groq Whisper Large v3 + Qwen 3.8 27B / GPT-OSS 120B smooth translation.</span>
                 </div>
               </label>
               <label class="provider-option">
                 <input type="radio" name="provider" value="gemini" />
                 <div>
-                  <strong>Mode 3: Google Gemini API — Đa phương thức hình + tiếng</strong>
-                  <span>Gemini xem trực tiếp hình ảnh + nghe giọng + đọc hardsub để dịch sát ngữ cảnh và xưng hô nhất.</span>
+                  <strong data-i18n="mode3Title">Mode 3: Google Gemini API — Multimodal Vision + Audio</strong>
+                  <span data-i18n="mode3Desc">Gemini views video frames + listens to speech + reads hardsubs together for maximum context &amp; pronoun accuracy.</span>
                 </div>
               </label>
             </div>
@@ -751,38 +757,38 @@
             <div id="offline-fields" class="provider-fields">
               <div class="panel-row-grid">
                 <div class="field">
-                  <label for="cfg-whisper-model">Model Whisper Offline (Nghe giọng nói)</label>
+                  <label for="cfg-whisper-model" data-i18n="lblWhisperModel">Offline Whisper Model (Speech Recognition)</label>
                   <select id="cfg-whisper-model">
-                    <option value="base">base (~145 MB — Rất nhanh, nhẹ máy)</option>
-                    <option value="small">small (~465 MB — Cân bằng tốc độ &amp; độ chuẩn — Khuyên dùng)</option>
-                    <option value="medium">medium (~1.5 GB — Rất chuẩn cho Trung/Nhật/Anh)</option>
-                    <option value="large-v3-turbo">large-v3-turbo (~1.6 GB — Chuẩn nhất, đa ngôn ngữ)</option>
+                    <option value="base" data-i18n="optWhisperBase">base (~145 MB — Very fast, lightweight)</option>
+                    <option value="small" data-i18n="optWhisperSmall">small (~465 MB — Balanced speed &amp; accuracy — Recommended)</option>
+                    <option value="medium" data-i18n="optWhisperMedium">medium (~1.5 GB — High accuracy for ZH/JA/EN)</option>
+                    <option value="large-v3-turbo" data-i18n="optWhisperLarge">large-v3-turbo (~1.6 GB — Highest multilingual accuracy)</option>
                   </select>
                 </div>
                 <div class="field">
-                  <label for="cfg-offline-translator">Bộ dịch Tiếng Việt Offline</label>
+                  <label for="cfg-offline-translator" data-i18n="lblOfflineTrans">Offline Translation Engine</label>
                   <select id="cfg-offline-translator">
-                    <option value="auto">Tự động: Ưu tiên Ollama (ngữ cảnh) → Dự phòng Dịch Free</option>
-                    <option value="ollama">Bắt buộc dùng Ollama Local LLM (100% không cần mạng)</option>
-                    <option value="free">Dịch nhanh miễn phí (Không cần cài Ollama)</option>
+                    <option value="auto" data-i18n="optTransAuto">Auto: Prefer Ollama (context-aware) → Free Translate fallback</option>
+                    <option value="ollama" data-i18n="optTransOllama">Force Ollama Local LLM (100% offline, zero network)</option>
+                    <option value="free" data-i18n="optTransFree">Fast Free Translate (No Ollama installation needed)</option>
                   </select>
                 </div>
               </div>
               <div class="panel-row-grid">
                 <div class="field">
-                  <label for="cfg-ollama-url">Địa chỉ Ollama Local</label>
+                  <label for="cfg-ollama-url" data-i18n="lblOllamaUrl">Local Ollama URL</label>
                   <input id="cfg-ollama-url" type="text" placeholder="http://127.0.0.1:11434" />
                 </div>
                 <div class="field">
-                  <label for="cfg-ollama-model">Model Ollama (VD: qwen2.5:7b, gemma3:4b)</label>
+                  <label for="cfg-ollama-model" data-i18n="lblOllamaModel">Ollama Model (e.g. qwen2.5:7b, gemma3:4b)</label>
                   <input id="cfg-ollama-model" type="text" placeholder="qwen2.5:7b" />
                 </div>
               </div>
               <div class="engine-card compact-card">
-                <div id="ollama-status-line" class="muted">Đang kiểm tra Ollama trên máy...</div>
+                <div id="ollama-status-line" class="muted" data-i18n="ollamaChecking">Checking local Ollama...</div>
                 <div style="display:flex;gap:6px;">
-                  <button type="button" id="btn-check-ollama" class="btn btn-ghost btn-sm">Kiểm tra lại</button>
-                  <button type="button" id="btn-open-ollama" class="btn btn-ghost btn-sm">Tải Ollama</button>
+                  <button type="button" id="btn-check-ollama" class="btn btn-ghost btn-sm" data-i18n="btnRecheck">Recheck</button>
+                  <button type="button" id="btn-open-ollama" class="btn btn-ghost btn-sm" data-i18n="btnGetOllama">Get Ollama</button>
                 </div>
               </div>
             </div>
@@ -790,30 +796,29 @@
             <!-- Mode 2: Groq Free Settings -->
             <div id="groq-fields" class="provider-fields hidden">
               <div class="field">
-                <label for="cfg-groq-key">Groq API Key (Miễn phí, không cần thẻ ngân hàng)</label>
+                <label for="cfg-groq-key" data-i18n="lblGroqKey">Groq API Key (Free, no credit card required)</label>
                 <div class="secret-input">
                   <input id="cfg-groq-key" type="password" placeholder="gsk_..." autocomplete="off" />
-                  <button type="button" class="btn btn-ghost btn-sm toggle-secret" data-target="cfg-groq-key">Hiện</button>
+                  <button type="button" class="btn btn-ghost btn-sm toggle-secret" data-target="cfg-groq-key" data-i18n="btnShow">Show</button>
                 </div>
                 <small class="help-line">
-                  Tạo key miễn phí trong 30 giây tại
-                  <a href="#" id="link-groq">Groq Console (console.groq.com/keys)</a>.
+                  <span data-i18n="helpGroqPrefix">Create a free key in 30 seconds at </span><a href="#" id="link-groq">Groq Console (console.groq.com/keys)</a>.
                 </small>
               </div>
               <div class="panel-row-grid">
                 <div class="field">
-                  <label for="cfg-groq-model">Model dịch ngữ cảnh Groq</label>
+                  <label for="cfg-groq-model" data-i18n="lblGroqModel">Groq Context Translation Model</label>
                   <select id="cfg-groq-model">
-                    <option value="qwen/qwen3.8-27b">qwen/qwen3.8-27b (Rất mạnh Trung/Nhật/Hàn/Anh → Việt — Khuyên dùng)</option>
-                    <option value="openai/gpt-oss-120b">openai/gpt-oss-120b (Mô hình lớn 120B, dịch văn phong sâu)</option>
-                    <option value="openai/gpt-oss-20b">openai/gpt-oss-20b (Phản hồi siêu nhanh)</option>
+                    <option value="qwen/qwen3.8-27b" data-i18n="optGroqQwen">qwen/qwen3.8-27b (Strong ZH/JA/KO/EN localization — Recommended)</option>
+                    <option value="openai/gpt-oss-120b" data-i18n="optGroq120b">openai/gpt-oss-120b (Large 120B model, deep literary tone)</option>
+                    <option value="openai/gpt-oss-20b" data-i18n="optGroq20b">openai/gpt-oss-20b (Ultra-fast responses)</option>
                   </select>
                 </div>
                 <div class="field">
-                  <label for="cfg-groq-whisper">Model nghe giọng nói Groq</label>
+                  <label for="cfg-groq-whisper" data-i18n="lblGroqWhisper">Groq Speech-to-Text Model</label>
                   <select id="cfg-groq-whisper">
-                    <option value="whisper-large-v3-turbo">whisper-large-v3-turbo (Siêu tốc, rất chuẩn)</option>
-                    <option value="whisper-large-v3">whisper-large-v3 (Độ chính xác tối đa)</option>
+                    <option value="whisper-large-v3-turbo" data-i18n="optGroqWTurbo">whisper-large-v3-turbo (Ultra-fast, very accurate)</option>
+                    <option value="whisper-large-v3" data-i18n="optGroqWLarge">whisper-large-v3 (Maximum transcription precision)</option>
                   </select>
                 </div>
               </div>
@@ -822,43 +827,42 @@
             <!-- Mode 3: Gemini Settings -->
             <div id="gemini-fields" class="provider-fields hidden">
               <div class="field">
-                <label for="cfg-gemini-key">Gemini API Key</label>
+                <label for="cfg-gemini-key" data-i18n="lblGeminiKey">Gemini API Key</label>
                 <div class="secret-input">
                   <input id="cfg-gemini-key" type="password" placeholder="AIzaSy..." autocomplete="off" />
-                  <button type="button" class="btn btn-ghost btn-sm toggle-secret" data-target="cfg-gemini-key">Hiện</button>
+                  <button type="button" class="btn btn-ghost btn-sm toggle-secret" data-target="cfg-gemini-key" data-i18n="btnShow">Show</button>
                 </div>
                 <small class="help-line">
-                  Mẹo: Có thể tạo key Free Tier bằng tài khoản Gmail phụ (không bật billing) tại
-                  <a href="#" id="link-aistudio">Google AI Studio (aistudio.google.com)</a>.
+                  <span data-i18n="helpGeminiPrefix">Tip: Create a Free Tier key (no billing required) at </span><a href="#" id="link-aistudio">Google AI Studio (aistudio.google.com)</a>.
                 </small>
               </div>
               <div class="field">
-                <label for="cfg-gemini-model">Model Gemini (3.8 &amp; 3.x — tự động xoay vòng 9 model khi 503)</label>
+                <label for="cfg-gemini-model" data-i18n="lblGeminiModel">Gemini Model (3.8 &amp; 3.x — auto-failover across 9 models on 503)</label>
                 <select id="cfg-gemini-model">
-                  <option value="gemini-3.8-flash">gemini-3.8-flash (Mới nhất — Tự xoay vòng 3.7 → 3.5-lite khi bận)</option>
-                  <option value="gemini-3.7-flash">gemini-3.7-flash (Nhanh, ổn định — Tự dự phòng 3.x)</option>
-                  <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Ít 503 nhất, phản hồi ~1s — Khuyên dùng khi cao tải)</option>
-                  <option value="gemini-3-flash-preview">gemini-3-flash-preview (Đa phương thức 3.0 Flash Preview)</option>
-                  <option value="gemini-3.1-flash-lite-preview">gemini-3.1-flash-lite-preview (Nhẹ, cực ổn định)</option>
-                  <option value="gemini-3.6-flash">gemini-3.6-flash (Cân bằng hình + tiếng)</option>
-                  <option value="gemini-3.5-flash">gemini-3.5-flash (Đa phương thức cân bằng)</option>
+                  <option value="gemini-3.8-flash" data-i18n="optGem38">gemini-3.8-flash (Latest — Auto-rotates 3.7 → 3.5-lite when busy)</option>
+                  <option value="gemini-3.7-flash" data-i18n="optGem37">gemini-3.7-flash (Fast, stable — Auto 3.x failover)</option>
+                  <option value="gemini-3.5-flash-lite" data-i18n="optGem35Lite">gemini-3.5-flash-lite (Lowest 503 rate, ~1s response — Recommended under load)</option>
+                  <option value="gemini-3-flash-preview" data-i18n="optGem3Prev">gemini-3-flash-preview (Multimodal 3.0 Flash Preview)</option>
+                  <option value="gemini-3.1-flash-lite-preview" data-i18n="optGem31Lite">gemini-3.1-flash-lite-preview (Lightweight, very reliable)</option>
+                  <option value="gemini-3.6-flash" data-i18n="optGem36">gemini-3.6-flash (Balanced vision + audio)</option>
+                  <option value="gemini-3.5-flash" data-i18n="optGem35">gemini-3.5-flash (Balanced multimodal)</option>
                 </select>
               </div>
             </div>
           </div>
 
           <div class="settings-section">
-            <h3>2. Engine AI Inpainting xóa Hardsub (Chạy Local)</h3>
+            <h3 data-i18n="settingsSec2">2. Local AI Inpainting Engine (Hardsub Removal)</h3>
             <div class="engine-card">
               <div class="engine-info">
-                <div id="engine-gpu-line">Đang kiểm tra phần cứng...</div>
-                <div id="engine-model-line" class="muted">Model AI LaMa (~200 MB): Đang kiểm tra...</div>
+                <div id="engine-gpu-line" data-i18n="engineCheckingHw">Checking hardware...</div>
+                <div id="engine-model-line" class="muted" data-i18n="engineLamaChecking">LaMa AI Model (~200 MB): Checking...</div>
               </div>
-              <button id="btn-download-lama" class="btn btn-secondary btn-sm">Tải Model LaMa</button>
+              <button id="btn-download-lama" class="btn btn-secondary btn-sm" data-i18n="btnDownloadLama">Download LaMa Model</button>
             </div>
             <div id="download-progress" class="progress-box hidden">
               <div class="progress-top">
-                <span id="download-progress-text">Đang tải model LaMa...</span>
+                <span id="download-progress-text" data-i18n="downloadingLama">Downloading LaMa model...</span>
                 <span id="download-progress-pct">0%</span>
               </div>
               <div class="progress-track">
@@ -868,17 +872,17 @@
           </div>
 
           <div class="settings-section">
-            <h3>3. Voice Cloning — Clone giọng gốc (Local RTX Free &amp; API giữ Accent)</h3>
+            <h3 data-i18n="settingsSec3">3. Voice Cloning — Original Voice (Free Local RTX &amp; Accent API)</h3>
             <div class="engine-card">
               <div class="engine-info">
-                <div id="engine-vc-gpu-line">Seed-VC Local GPU: Đang kiểm tra...</div>
-                <div id="engine-vc-model-line" class="muted">Model Seed-VC (~1.8 GB, tải 1 lần, miễn phí vĩnh viễn): Đang kiểm tra...</div>
+                <div id="engine-vc-gpu-line" data-i18n="vcGpuChecking">Seed-VC Local GPU: Checking...</div>
+                <div id="engine-vc-model-line" class="muted" data-i18n="vcModelChecking">Seed-VC Models (~1.8 GB, one-time download, free forever): Checking...</div>
               </div>
-              <button type="button" id="btn-download-seedvc" class="btn btn-secondary btn-sm">Tải Model Seed-VC</button>
+              <button type="button" id="btn-download-seedvc" class="btn btn-secondary btn-sm" data-i18n="btnDownloadSeedvc">Download Seed-VC Models</button>
             </div>
             <div id="vc-download-progress" class="progress-box hidden">
               <div class="progress-top">
-                <span id="vc-download-progress-text">Đang tải model Seed-VC...</span>
+                <span id="vc-download-progress-text" data-i18n="downloadingSeedvc">Downloading Seed-VC models...</span>
                 <span id="vc-download-progress-pct">0%</span>
               </div>
               <div class="progress-track">
@@ -889,37 +893,37 @@
             <div class="provider-fields" style="margin-top: 8px;">
               <div class="panel-row-grid">
                 <div class="field">
-                  <label for="cfg-fish-key">Fish Audio API Key (Giữ accent • Có gói Free)</label>
+                  <label for="cfg-fish-key" data-i18n="lblFishKey">Fish Audio API Key (Preserves accent • Free tier available)</label>
                   <div class="secret-input">
-                    <input id="cfg-fish-key" type="password" placeholder="Dán Fish Audio API key..." autocomplete="off" />
-                    <button type="button" class="btn btn-ghost btn-sm toggle-secret" data-target="cfg-fish-key">Hiện</button>
+                    <input id="cfg-fish-key" type="password" placeholder="Paste Fish Audio API key..." data-i18n-placeholder="phFishKey" autocomplete="off" />
+                    <button type="button" class="btn btn-ghost btn-sm toggle-secret" data-target="cfg-fish-key" data-i18n="btnShow">Show</button>
                   </div>
-                  <small class="help-line">Lấy key tại <a href="#" id="link-fish">fish.audio/app/api-keys</a></small>
+                  <small class="help-line"><span data-i18n="helpFishPrefix">Get your key at </span><a href="#" id="link-fish">fish.audio/app/api-keys</a></small>
                 </div>
                 <div class="field">
-                  <label for="cfg-fish-model">Model Fish Audio</label>
+                  <label for="cfg-fish-model" data-i18n="lblFishModel">Fish Audio Model</label>
                   <select id="cfg-fish-model">
-                    <option value="s2.1-pro-free">s2.1-pro-free (Miễn phí test — Khuyên dùng)</option>
-                    <option value="s2.1-pro">s2.1-pro (Chất lượng cao nhất, 80+ ngôn ngữ)</option>
-                    <option value="s2-pro">s2-pro (Chuẩn câu ngắn &amp; clone nhanh)</option>
+                    <option value="s2.1-pro-free" data-i18n="optFishFree">s2.1-pro-free (Free testing tier — Recommended)</option>
+                    <option value="s2.1-pro" data-i18n="optFishPro">s2.1-pro (Highest quality, 80+ languages)</option>
+                    <option value="s2-pro" data-i18n="optFishS2">s2-pro (Crisp short lines &amp; fast cloning)</option>
                   </select>
                 </div>
               </div>
 
               <div class="panel-row-grid">
                 <div class="field">
-                  <label for="cfg-elevenlabs-key">ElevenLabs API Key (Giữ accent sâu)</label>
+                  <label for="cfg-elevenlabs-key" data-i18n="lblElevenKey">ElevenLabs API Key (Deep accent preservation)</label>
                   <div class="secret-input">
                     <input id="cfg-elevenlabs-key" type="password" placeholder="sk_..." autocomplete="off" />
-                    <button type="button" class="btn btn-ghost btn-sm toggle-secret" data-target="cfg-elevenlabs-key">Hiện</button>
+                    <button type="button" class="btn btn-ghost btn-sm toggle-secret" data-target="cfg-elevenlabs-key" data-i18n="btnShow">Show</button>
                   </div>
-                  <small class="help-line">Lấy key tại <a href="#" id="link-elevenlabs">elevenlabs.io/app/settings/api-keys</a> (IVC cần gói Starter+)</small>
+                  <small class="help-line"><span data-i18n="helpElevenPrefix">Get your key at </span><a href="#" id="link-elevenlabs">elevenlabs.io/app/settings/api-keys</a><span data-i18n="helpElevenSuffix"> (IVC requires Starter+)</span></small>
                 </div>
                 <div class="field">
-                  <label for="cfg-elevenlabs-model">Model ElevenLabs</label>
+                  <label for="cfg-elevenlabs-model" data-i18n="lblElevenModel">ElevenLabs Model</label>
                   <select id="cfg-elevenlabs-model">
-                    <option value="eleven_multilingual_v2">eleven_multilingual_v2 (Giữ accent tự nhiên nhất)</option>
-                    <option value="eleven_flash_v2_5">eleven_flash_v2_5 (Siêu nhanh, tiết kiệm ký tự)</option>
+                    <option value="eleven_multilingual_v2" data-i18n="optElevenV2">eleven_multilingual_v2 (Most natural accent preservation)</option>
+                    <option value="eleven_flash_v2_5" data-i18n="optElevenFlash">eleven_flash_v2_5 (Ultra-fast, saves characters)</option>
                   </select>
                 </div>
               </div>
@@ -928,8 +932,8 @@
         </div>
 
         <div class="modal-footer">
-          <button id="btn-cancel-settings" class="btn btn-ghost">Hủy</button>
-          <button id="btn-save-settings" class="btn btn-primary">Lưu cài đặt</button>
+          <button id="btn-cancel-settings" class="btn btn-ghost" data-i18n="btnCancel">Cancel</button>
+          <button id="btn-save-settings" class="btn btn-primary" data-i18n="btnSaveSettings">Save Settings</button>
         </div>
       </div>
     </div>
@@ -938,6 +942,7 @@
     <div id="toast-container" class="toast-container"></div>
   </div>
 
+  <script src="./i18n.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

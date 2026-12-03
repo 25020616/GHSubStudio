@@ -28,7 +28,7 @@ function createWindow() {
     height: 860,
     minWidth: 1120,
     minHeight: 700,
-    title: 'GHSub Studio — Dịch, Xóa Sub, Watermark & Lồng Tiếng AI',
+    title: 'GHSub Studio — AI Video Subtitle, Watermark & Dubbing Studio',
     backgroundColor: '#0a0e18',
     autoHideMenuBar: true,
     webPreferences: {
@@ -101,8 +101,9 @@ ipcMain.handle('subviet:download-seedvc', async () => {
 });
 
 ipcMain.handle('subviet:pick-video', async () => {
+  const isVi = loadConfig().uiLang === 'vi';
   const res = await dialog.showOpenDialog(mainWindow, {
-    title: 'Chọn video cần làm phụ đề Tiếng Việt',
+    title: isVi ? 'Chọn video cần làm phụ đề & lồng tiếng' : 'Choose video to localize',
     properties: ['openFile'],
     filters: [
       {
@@ -118,7 +119,8 @@ ipcMain.handle('subviet:pick-video', async () => {
 
 ipcMain.handle('subviet:probe-video', async (_event, videoPath) => {
   if (!videoPath || !fs.existsSync(videoPath)) {
-    throw new Error('Không tìm thấy file video này trên ổ đĩa.');
+    const isVi = loadConfig().uiLang === 'vi';
+    throw new Error(isVi ? 'Không tìm thấy file video này trên ổ đĩa.' : 'Video file not found on disk.');
   }
   const meta = await probeVideo(videoPath);
   return {
@@ -129,7 +131,8 @@ ipcMain.handle('subviet:probe-video', async (_event, videoPath) => {
 
 ipcMain.handle('subviet:detect-watermark', async (_event, videoPath) => {
   if (!videoPath || !fs.existsSync(videoPath)) {
-    throw new Error('Hãy mở một file video trước khi quét Watermark.');
+    const isVi = loadConfig().uiLang === 'vi';
+    throw new Error(isVi ? 'Hãy mở một file video trước khi quét Watermark.' : 'Open a video file before scanning for Watermarks.');
   }
   return scanVideoWatermark(videoPath);
 });
@@ -201,8 +204,11 @@ ipcMain.handle('subviet:export-video', async (_event, payload) => {
       : (langTag === 'en' ? '_engsub' : '_vietsub');
   const defaultOut = path.join(parsed.dir, `${parsed.name}${suffix}.mp4`);
 
+  const isVi = config.uiLang === 'vi';
   const saveRes = await dialog.showSaveDialog(mainWindow, {
-    title: targetLang === 'en' ? 'Chọn nơi lưu video Tiếng Anh' : 'Chọn nơi lưu video Tiếng Việt',
+    title: isVi
+      ? (targetLang === 'en' ? 'Chọn nơi lưu video Tiếng Anh' : 'Chọn nơi lưu video Tiếng Việt')
+      : (targetLang === 'en' ? 'Save Localized English Video' : 'Save Localized Vietnamese Video'),
     defaultPath: defaultOut,
     filters: [{ name: 'MP4 Video', extensions: ['mp4'] }]
   });
@@ -241,8 +247,9 @@ ipcMain.handle('subviet:export-srt', async (_event, payload) => {
   const parsed = path.parse(payload.videoPath || 'subtitle.mp4');
   const defaultOut = path.join(parsed.dir, `${parsed.name}.${langTag}.srt`);
 
+  const isVi = loadConfig().uiLang === 'vi';
   const saveRes = await dialog.showSaveDialog(mainWindow, {
-    title: 'Lưu file phụ đề SRT',
+    title: isVi ? 'Lưu file phụ đề SRT' : 'Save SRT Subtitle File',
     defaultPath: defaultOut,
     filters: [{ name: 'SubRip Subtitle (*.srt)', extensions: ['srt'] }]
   });

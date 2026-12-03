@@ -42,9 +42,10 @@ tmp/
 dist/
 out/
 
-# OS & legacy launcher artifacts
+# OS & legacy/personal launcher artifacts
 .DS_Store
 Thumbs.db
 desktop.ini
 SubVietStudio.bat
 SubVietStudio.vbs
+GHSubStudio-PressToRun.vbs

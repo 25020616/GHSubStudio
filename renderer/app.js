@@ -1,5 +1,13 @@
 (() => {
   const api = window.subviet;
+  const i18n = window.GHSubI18n || {
+    getLang: () => 'en',
+    setLang: (l) => (l === 'vi' ? 'vi' : 'en'),
+    t: (k) => k,
+    voiceLabel: (id, fb) => fb || id,
+    applyDom: () => {}
+  };
+  const t = (key, vars) => i18n.t(key, vars);
 
   const VOICE_CATALOG = {
     vi: {
@@ -37,11 +45,13 @@
   };
 
   const state = {
+    uiLang: 'en', // 'en' (default) | 'vi'
     config: null,
     engine: null,
     videoPath: null,
     meta: null,
     detection: null,
+    detectionBadgeState: { kind: 'idle', key: 'detectIdle', vars: null },
     entries: [],
     targetLang: 'vi', // 'vi' | 'en'
     roi: { x: 0.06, y: 0.78, w: 0.88, h: 0.16 },
@@ -118,6 +128,10 @@
     badgeGpuText: $('badge-gpu-text'),
     settingsAlertDot: $('settings-alert-dot'),
 
+    uiLangSwitch: $('ui-lang-switch'),
+    uiLangPill: $('ui-lang-pill'),
+    btnUiLangEn: $('btn-ui-lang-en'),
+    btnUiLangVi: $('btn-ui-lang-vi'),
     btnToggleTheme: $('btn-toggle-theme'),
     iconThemeSun: $('icon-theme-sun'),
     iconThemeMoon: $('icon-theme-moon'),
@@ -309,12 +323,12 @@
   };
 
   function cleanErrorMessage(err) {
-    const raw = String(err?.message || err || 'Đã xảy ra lỗi không xác định.');
+    const raw = String(err?.message || err || t('errUnknown'));
     return raw.replace(/^Error invoking remote method '[^']+':\s*(Error:\s*)?/i, '').trim();
   }
 
   function showAnalyzeError(message) {
-    el.analyzeErrorText.textContent = `Lỗi: ${message}`;
+    el.analyzeErrorText.textContent = t('errPrefix', { msg: message });
     el.analyzeErrorBox.classList.remove('hidden');
     el.analyzeErrorBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
@@ -332,7 +346,7 @@
     closeBtn.type = 'button';
     closeBtn.className = 'toast-close';
     closeBtn.innerHTML = '&times;';
-    closeBtn.setAttribute('aria-label', 'Đóng thông báo');
+    closeBtn.setAttribute('aria-label', t('ariaCloseToast'));
 
     const dismiss = () => {
       if (node._dismissed) return;
@@ -391,14 +405,14 @@
     if (p === 'offline') {
       const ollamaOk = state.engine?.ollama?.running && state.engine.ollama.models?.length > 0;
       el.badgeProviderText.textContent = ollamaOk
-        ? `Offline 100% (Whisper + Ollama)`
-        : `Offline 100% (Miễn phí, 0 Key)`;
+        ? t('badgeOfflineOllama')
+        : t('badgeOfflineFree');
     } else if (p === 'groq') {
       const m = (state.config.groqModel || 'qwen/qwen3.8-27b').split('/').pop();
-      el.badgeProviderText.textContent = keyOk ? `Groq Free • ${m}` : `Groq Free (Thiếu API Key)`;
+      el.badgeProviderText.textContent = keyOk ? `Groq Free • ${m}` : t('badgeGroqMissing');
     } else {
       const m = state.config.geminiModel || 'gemini-3.8-flash';
-      el.badgeProviderText.textContent = keyOk ? `Gemini • ${m}` : `Gemini (Thiếu API Key)`;
+      el.badgeProviderText.textContent = keyOk ? `Gemini • ${m}` : t('badgeGeminiMissing');
     }
 
     const pDot = el.badgeProvider.querySelector('.dot');
@@ -409,27 +423,31 @@
   function refreshEngineUI() {
     const gDot = el.badgeGpu.querySelector('.dot');
     if (!state.engine || !state.engine.ok) {
-      el.badgeGpuText.textContent = 'AI Engine chưa sẵn sàng';
+      el.badgeGpuText.textContent = t('badgeEngineNotReady');
       gDot.className = 'dot dot-warn';
-      el.engineGpuLine.textContent = 'Không kết nối được Python AI Engine.';
+      el.engineGpuLine.textContent = t('engineNoConnect');
       return;
     }
 
     const ort = state.engine.onnxruntime || {};
     const gpuLabel = ort.hasGpu ? ort.gpuBackend : 'CPU';
     el.badgeGpuText.textContent = state.engine.lamaModelReady
-      ? `AI Inpaint: ${gpuLabel} ✓`
-      : `${gpuLabel} • LaMa chưa tải`;
+      ? t('badgeInpaintReady', { gpu: gpuLabel })
+      : t('badgeLamaMissing', { gpu: gpuLabel });
     gDot.className = `dot ${ort.hasGpu ? 'dot-ok' : 'dot-warn'}`;
 
-    el.engineGpuLine.textContent = `Python ${state.engine.python} • OpenCV ${state.engine.opencv} • Tăng tốc: ${gpuLabel}`;
+    el.engineGpuLine.textContent = t('engineHwLine', {
+      py: state.engine.python,
+      cv: state.engine.opencv,
+      gpu: gpuLabel
+    });
     if (state.engine.lamaModelReady) {
-      el.engineModelLine.textContent = `Model AI LaMa: Đã sẵn sàng (${state.engine.lamaModelSizeMB} MB)`;
-      el.btnDownloadLama.textContent = 'Đã tải sẵn ✓';
+      el.engineModelLine.textContent = t('engineLamaReady', { size: state.engine.lamaModelSizeMB });
+      el.btnDownloadLama.textContent = t('btnDownloaded');
       el.btnDownloadLama.disabled = true;
     } else {
-      el.engineModelLine.textContent = 'Model AI LaMa (~200 MB): Chưa tải (cần cho chế độ Đẹp LaMa AI; cũng sẽ tự tải khi render)';
-      el.btnDownloadLama.textContent = 'Tải Model LaMa (~200 MB)';
+      el.engineModelLine.textContent = t('engineLamaNotReady');
+      el.btnDownloadLama.textContent = t('btnDownloadLamaSize');
       el.btnDownloadLama.disabled = false;
     }
 
@@ -437,34 +455,40 @@
     const ol = state.engine.ollama;
     if (el.ollamaStatusLine) {
       if (ol?.running && ol.models?.length > 0) {
-        el.ollamaStatusLine.innerHTML = `<strong style="color:#6ee7b7">Ollama đang chạy ✓</strong> — Model có sẵn: ${escapeHtml(ol.models.slice(0, 4).join(', '))}`;
+        el.ollamaStatusLine.innerHTML = t('ollamaRunningHtml', {
+          models: escapeHtml(ol.models.slice(0, 4).join(', '))
+        });
       } else if (ol?.running) {
-        el.ollamaStatusLine.textContent = 'Ollama đang bật nhưng chưa có model — chạy lệnh: ollama pull qwen2.5:7b (hiện sẽ dùng Dịch Free dự phòng).';
+        el.ollamaStatusLine.textContent = t('ollamaNoModels');
       } else {
-        el.ollamaStatusLine.textContent = 'Ollama chưa bật/chưa cài — chế độ Offline vẫn chạy ngay bằng Whisper + RapidOCR + Dịch Free (cài Ollama để dịch ngữ cảnh sâu hơn).';
+        el.ollamaStatusLine.textContent = t('ollamaNotRunning');
       }
     }
     // Voice Cloning (Seed-VC GPU) status
     const vc = state.engine.voiceClone || {};
     if (el.engineVcGpuLine && el.engineVcModelLine && el.btnDownloadSeedvc) {
       if (vc.cudaAvailable) {
-        el.engineVcGpuLine.innerHTML = `<strong style="color:#6ee7b7">GPU CUDA sẵn sàng ✓</strong> — ${escapeHtml(vc.gpuName || 'NVIDIA GPU')} (Seed-VC Local Free 100%)`;
+        el.engineVcGpuLine.innerHTML = t('vcCudaReadyHtml', {
+          gpu: escapeHtml(vc.gpuName || 'NVIDIA GPU')
+        });
         if (el.cloneLocalGpuBadge) {
-          el.cloneLocalGpuBadge.textContent = `Seed-VC Local • ${vc.gpuName || 'GPU CUDA'} (Miễn phí 100%)`;
+          el.cloneLocalGpuBadge.textContent = t('cloneLocalBadgeGpu', {
+            gpu: vc.gpuName || 'CUDA GPU'
+          });
         }
       } else if (vc.seedVcInstalled) {
-        el.engineVcGpuLine.textContent = 'Seed-VC đã cài (Chế độ CPU — chạy chậm hơn GPU CUDA)';
+        el.engineVcGpuLine.textContent = t('vcCpuOnly');
       } else {
-        el.engineVcGpuLine.textContent = 'Seed-VC Local chưa cài đặt trong môi trường Python.';
+        el.engineVcGpuLine.textContent = t('vcNotInstalled');
       }
 
       if (vc.seedVcModelsReady) {
-        el.engineVcModelLine.textContent = 'Model Seed-VC (DiT + CAMPPlus + BigVGAN + Whisper): Đã tải sẵn trên máy ✓';
-        el.btnDownloadSeedvc.textContent = 'Đã tải sẵn ✓';
+        el.engineVcModelLine.textContent = t('vcModelsReady');
+        el.btnDownloadSeedvc.textContent = t('btnDownloaded');
         el.btnDownloadSeedvc.disabled = true;
       } else {
-        el.engineVcModelLine.textContent = 'Model Seed-VC (~1.8 GB, tải 1 lần dùng miễn phí vĩnh viễn; cũng sẽ tự tải khi bấm Clone Local)';
-        el.btnDownloadSeedvc.textContent = 'Tải Model Seed-VC';
+        el.engineVcModelLine.textContent = t('vcModelsNotReady');
+        el.btnDownloadSeedvc.textContent = t('btnDownloadSeedvc');
         el.btnDownloadSeedvc.disabled = !vc.seedVcInstalled;
       }
     }
@@ -792,7 +816,10 @@
   }
 
   function renderSubtitleList() {
-    el.subCount.textContent = `${state.entries.length} câu thoại`;
+    el.subCount.textContent =
+      state.entries.length === 1
+        ? t('subCountSingle')
+        : t('subCountPlural', { n: state.entries.length });
     const hasSubs = state.entries.length > 0;
     el.btnExportVideo.disabled = !canExportVideo() || state.busy;
     el.btnExportSrt.disabled = !hasSubs || state.busy;
@@ -803,8 +830,11 @@
       const langLbl = getTargetLangLabel();
       el.subtitleList.innerHTML = `
         <div class="empty-sub-state">
-          <p>Chưa có phụ đề nào.</p>
-          <span>Nhấn <strong>Phân tích &amp; Tạo Sub ${langLbl}</strong> ở cột bên trái để AI tự động nhận diện và dịch chuẩn ngữ cảnh.</span>
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h10M4 18h13" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          </div>
+          <p>${escapeHtml(t('emptyTitle'))}</p>
+          <span>${t('emptyDescHtml', { lang: escapeHtml(langLbl) })}</span>
         </div>`;
       return;
     }
@@ -830,7 +860,7 @@
       startInput.type = 'text';
       startInput.className = 'time-input';
       startInput.value = formatClock(entry.start);
-      startInput.title = 'Thời điểm bắt đầu (mm:ss.s)';
+      startInput.title = t('timeStartTitle');
       startInput.addEventListener('change', () => {
         const parsed = parseClock(startInput.value);
         if (parsed !== null) {
@@ -852,7 +882,7 @@
       endInput.type = 'text';
       endInput.className = 'time-input';
       endInput.value = formatClock(entry.end);
-      endInput.title = 'Thời điểm kết thúc (mm:ss.s)';
+      endInput.title = t('timeEndTitle');
       endInput.addEventListener('change', () => {
         const parsed = parseClock(endInput.value);
         if (parsed !== null && parsed > entry.start + 0.15) {
@@ -875,7 +905,7 @@
 
       const delBtn = document.createElement('button');
       delBtn.className = 'btn-del-line';
-      delBtn.title = 'Xóa câu này';
+      delBtn.title = t('btnDelLineTitle');
       delBtn.innerHTML = '&times;';
       delBtn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -899,7 +929,7 @@
       viArea.className = 'sub-vi-input';
       viArea.rows = 2;
       viArea.value = entry.vietnamese || '';
-      viArea.placeholder = state.targetLang === 'en' ? 'Nhập phụ đề Tiếng Anh...' : 'Nhập phụ đề Tiếng Việt...';
+      viArea.placeholder = state.targetLang === 'en' ? t('phSubLineEn') : t('phSubLineVi');
       viArea.addEventListener('input', () => {
         entry.vietnamese = viArea.value;
         updateLiveSubtitleForTime(el.videoPlayer.currentTime);
@@ -952,7 +982,7 @@
       state.watermark.roi = { x: 0.74, y: 0.03, w: 0.23, h: 0.08 };
       if (el.wmDetectStatus) {
         el.wmDetectStatus.classList.remove('wm-found');
-        el.wmDetectStatus.textContent = 'Bấm "Tự quét Watermark" (hoặc Phân tích video) để tự tìm vị trí logo ở 4 góc.';
+        el.wmDetectStatus.textContent = t('wmStatusDefault');
       }
 
       el.welcomeView.classList.add('hidden');
@@ -965,6 +995,7 @@
         positionGenderPill();
         positionSegPill(el.targetLangSwitch, el.targetLangPill);
         positionSegPill(el.voiceModeSwitch, el.voiceModePill);
+        positionSegPill(el.uiLangSwitch, el.uiLangPill);
       });
 
       el.fileName.textContent = meta.fileName;
@@ -972,9 +1003,9 @@
       el.fileSpecs.textContent = `${meta.width}×${meta.height} • ${formatDurationShort(meta.duration)} • ${meta.fps} fps • ${sizeMB} MB`;
 
       if (meta.hasTextSoftsub) {
-        setDetectionBadge('softsub', 'Có sẵn Softsub trong file');
+        setDetectionBadgeKey('softsub', 'detectSoftsubReady');
       } else {
-        setDetectionBadge('idle', 'Sẵn sàng phân tích AI');
+        setDetectionBadgeKey('idle', 'detectReady');
       }
 
       hideAnalyzeError();
@@ -988,9 +1019,9 @@
       el.videoPlayer.load();
 
       renderSubtitleList();
-      showToast(`Đã mở video: ${meta.fileName}`, 'info', 2800);
+      showToast(t('toastVideoOpened', { name: meta.fileName }), 'info', 2800);
     } catch (err) {
-      showToast(err.message || 'Không thể mở file video này.', 'err', 5500);
+      showToast(err.message || t('toastVideoOpenFail'), 'err', 5500);
     }
   }
 
@@ -999,8 +1030,27 @@
     el.detectionBadge.textContent = text;
   }
 
+  function setDetectionBadgeKey(kind, key, vars = null) {
+    state.detectionBadgeState = { kind, key, vars };
+    setDetectionBadge(kind, t(key, vars));
+  }
+
+  function refreshDetectionBadge() {
+    if (!state.detectionBadgeState) return;
+    const { kind, key, vars } = state.detectionBadgeState;
+    const resolvedVars = vars ? { ...vars } : null;
+    if (resolvedVars && resolvedVars._targetShort) {
+      resolvedVars.target = getTargetLangShort();
+    }
+    setDetectionBadge(kind, t(key, resolvedVars));
+  }
+
   function getTargetLangLabel() {
-    return state.targetLang === 'en' ? 'Tiếng Anh' : 'Tiếng Việt';
+    return state.targetLang === 'en' ? t('targetLangEn') : t('targetLangVi');
+  }
+
+  function getTargetLangShort() {
+    return state.targetLang === 'en' ? t('targetShortEn') : t('targetShortVi');
   }
 
   function getActiveVoicePresetId() {
@@ -1058,33 +1108,36 @@
     const langLbl = getTargetLangLabel();
     const modeTag =
       state.dubbing.voiceMode === 'clone_local'
-        ? 'Clone Local GPU'
+        ? t('modeTagLocal')
         : state.dubbing.voiceMode === 'clone_api'
           ? `Clone API (${state.dubbing.cloneApiProvider === 'elevenlabs' ? 'ElevenLabs' : 'Fish Audio'})`
-          : 'Giọng có sẵn';
+          : t('modeTagPreset');
     const hasEntries = state.entries.length > 0;
     el.btnBuildDub.classList.toggle('hidden', !hasEntries || !state.dubbing.enabled);
 
     if (!state.dubbing.enabled) {
-      el.dubTrackStatus.textContent = `Bật mục này rồi bấm Phân tích để tự tạo giọng ${langLbl} nghe ngay trên video.`;
+      el.dubTrackStatus.textContent = t('dubStatusDisabled', { lang: langLbl });
       return;
     }
 
     if (!hasEntries) {
-      el.dubTrackStatus.textContent = `Sẵn sàng (${modeTag} → ${langLbl}) — bấm Phân tích ở trên để AI dịch & tạo giọng lồng tiếng.`;
+      el.dubTrackStatus.textContent = t('dubStatusNoEntries', { mode: modeTag, lang: langLbl });
       return;
     }
 
     const isFresh = state.dubTrackWavPath && state.dubTrackSignature === getDubSignature();
     if (isFresh) {
-      el.dubTrackStatus.innerHTML = `<strong style="color:#6ee7b7">Đã tạo giọng ${langLbl} (${modeTag}) ✓</strong> — Bấm Play trên video để nghe ngay!`;
-      el.btnBuildDub.textContent = `Tạo lại giọng ${langLbl}`;
+      el.dubTrackStatus.innerHTML = t('dubStatusFreshHtml', {
+        lang: escapeHtml(langLbl),
+        mode: escapeHtml(modeTag)
+      });
+      el.btnBuildDub.textContent = t('btnRebuildVoiceLang', { lang: langLbl });
     } else if (state.dubTrackWavPath) {
-      el.dubTrackStatus.textContent = `Bạn vừa đổi chế độ/giọng (${modeTag}) — bấm "Tạo lại giọng" (hoặc Xuất Video) để cập nhật.`;
-      el.btnBuildDub.textContent = `Tạo lại giọng ${langLbl}`;
+      el.dubTrackStatus.textContent = t('dubStatusStale', { mode: modeTag });
+      el.btnBuildDub.textContent = t('btnRebuildVoiceLang', { lang: langLbl });
     } else {
-      el.dubTrackStatus.textContent = `Đã có kịch bản ${langLbl} — bấm "Tạo giọng cho video" (${modeTag}) để nghe thử trực tiếp.`;
-      el.btnBuildDub.textContent = 'Tạo giọng cho video';
+      el.dubTrackStatus.textContent = t('dubStatusScriptReady', { lang: langLbl, mode: modeTag });
+      el.btnBuildDub.textContent = t('btnBuildVoice');
     }
   }
 
@@ -1126,10 +1179,10 @@
     el.analyzeProgress.classList.remove('hidden');
     el.analyzeProgressFill.style.width = '8%';
     el.analyzeProgressPct.textContent = '8%';
-    el.analyzeProgressText.textContent = `Đang tạo giọng lồng tiếng ${langLbl} cho toàn bộ video...`;
+    el.analyzeProgressText.textContent = t('buildDubProgress', { lang: langLbl });
     try {
       await buildAndLoadDubTrack();
-      showToast(`Đã tạo xong giọng lồng tiếng ${langLbl}! Bấm Play trên video để nghe thử ngay.`, 'ok', 5000);
+      showToast(t('toastBuildDubDone', { lang: langLbl }), 'ok', 5000);
     } catch (err) {
       const msg = cleanErrorMessage(err);
       showAnalyzeError(msg);
@@ -1148,7 +1201,7 @@
     for (const item of list) {
       const opt = document.createElement('option');
       opt.value = item.id;
-      opt.textContent = item.label;
+      opt.textContent = i18n.voiceLabel(item.id, item.label);
       el.selectVoicePreset.appendChild(opt);
     }
     const chosen = list.some((i) => i.id === preferredId) ? preferredId : list[0].id;
@@ -1165,7 +1218,7 @@
     el.btnGenderMale.classList.toggle('active', gender === 'male');
     el.btnGenderFemale.classList.toggle('active', gender === 'female');
     if (el.labelVoicePreset) {
-      el.labelVoicePreset.textContent = lang === 'en' ? 'Phong cách giọng Tiếng Anh (US Neural)' : 'Phong cách giọng Tiếng Việt (Neural)';
+      el.labelVoicePreset.textContent = lang === 'en' ? t('lblVoicePresetEn') : t('lblVoicePresetVi');
     }
     requestAnimationFrame(() => positionGenderPill());
     refreshDubTrackStatusUI();
@@ -1190,22 +1243,22 @@
 
   function syncTargetLangUI() {
     const isEn = state.targetLang === 'en';
-    const langLbl = isEn ? 'Tiếng Anh' : 'Tiếng Việt';
+    const langLbl = getTargetLangLabel();
     el.btnLangVi?.classList.toggle('active', !isEn);
     el.btnLangEn?.classList.toggle('active', isEn);
     requestAnimationFrame(() => positionSegPill(el.targetLangSwitch, el.targetLangPill));
 
     if (el.editorHeading) {
-      el.editorHeading.innerHTML = isEn ? 'Kịch bản <em>Tiếng Anh</em>' : 'Kịch bản <em>Tiếng Việt</em>';
+      el.editorHeading.innerHTML = isEn ? t('editorHeadingEn') : t('editorHeadingVi');
     }
     if (el.labelSaveSrt) {
-      el.labelSaveSrt.textContent = isEn ? 'Lưu kèm .en.srt' : 'Lưu kèm .vi.srt';
+      el.labelSaveSrt.textContent = isEn ? t('saveSrtEn') : t('saveSrtVi');
     }
     if (el.labelBurnSubs) {
-      el.labelBurnSubs.textContent = isEn ? 'Vẫn gắn chữ Sub Anh' : 'Vẫn gắn chữ Sub Việt';
+      el.labelBurnSubs.textContent = isEn ? t('burnSubsEn') : t('burnSubsVi');
     }
     if (el.dubSwitchTitle) {
-      el.dubSwitchTitle.textContent = `Bật lồng tiếng AI (${langLbl})`;
+      el.dubSwitchTitle.textContent = t('dubSwitchTitle', { lang: langLbl });
     }
     populateVoicePresets(state.dubbing.gender || 'male', getActiveVoicePresetId());
     if (!state.busy) {
@@ -1216,16 +1269,16 @@
   }
 
   function getAnalyzeButtonHtml() {
-    const langLbl = getTargetLangLabel();
+    const langLbl = escapeHtml(getTargetLangLabel());
     const icon =
       '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
     if (state.dubbing.enabled && !state.dubbing.burnSubtitles) {
-      return `${icon} Phân tích &amp; Lồng tiếng ${langLbl}`;
+      return `${icon} ${t('btnAnalyzeDubOnly', { lang: langLbl })}`;
     }
     if (state.dubbing.enabled) {
-      return `${icon} Phân tích, Tạo Sub &amp; Lồng tiếng ${langLbl}`;
+      return `${icon} ${t('btnAnalyzeSubsDub', { lang: langLbl })}`;
     }
-    return `${icon} Phân tích &amp; Tạo Sub ${langLbl}`;
+    return `${icon} ${t('btnAnalyzeSubs', { lang: langLbl })}`;
   }
 
   function syncDubbingControls() {
@@ -1243,48 +1296,48 @@
   }
 
   function updateExportButtonLabel() {
-    const langShort = state.targetLang === 'en' ? 'Anh' : 'Việt';
+    const langShort = escapeHtml(getTargetLangShort());
     const icon =
       '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 19h14M12 4v11m0 0-4-4m4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     if (state.entries.length === 0 && (state.watermark.removeEnabled || state.watermark.replaceEnabled)) {
-      const wmText = (state.watermark.text || 'ZuuSub').trim() || 'ZuuSub';
+      const wmText = escapeHtml((state.watermark.text || 'ZuuSub').trim() || 'ZuuSub');
       if (state.watermark.removeEnabled && state.watermark.replaceEnabled) {
-        el.btnExportVideo.innerHTML = `${icon} Xuất Video Xóa &amp; Gắn ${escapeHtml(wmText)} (.MP4)`;
+        el.btnExportVideo.innerHTML = `${icon} ${t('btnExportWmReplace', { wm: wmText })}`;
       } else if (state.watermark.replaceEnabled) {
-        el.btnExportVideo.innerHTML = `${icon} Xuất Video Gắn ${escapeHtml(wmText)} (.MP4)`;
+        el.btnExportVideo.innerHTML = `${icon} ${t('btnExportWmAdd', { wm: wmText })}`;
       } else {
-        el.btnExportVideo.innerHTML = `${icon} Xuất Video Xóa Watermark (.MP4)`;
+        el.btnExportVideo.innerHTML = `${icon} ${t('btnExportWmRemove')}`;
       }
       return;
     }
     if (state.dubbing.enabled && state.dubbing.burnSubtitles) {
-      el.btnExportVideo.innerHTML = `${icon} Xuất Video Sub + Lồng tiếng ${langShort} (.MP4)`;
+      el.btnExportVideo.innerHTML = `${icon} ${t('btnExportSubDub', { lang: langShort })}`;
     } else if (state.dubbing.enabled && !state.dubbing.burnSubtitles) {
-      el.btnExportVideo.innerHTML = `${icon} Xuất Video Lồng tiếng ${langShort} (.MP4)`;
+      el.btnExportVideo.innerHTML = `${icon} ${t('btnExportDubOnly', { lang: langShort })}`;
     } else {
-      el.btnExportVideo.innerHTML = `${icon} Xuất Video Sub ${langShort} (.MP4)`;
+      el.btnExportVideo.innerHTML = `${icon} ${t('btnExportSubOnly', { lang: langShort })}`;
     }
   }
 
   function resetPreviewVoiceButtons() {
     const playSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><polygon points="6,4 20,12 6,20" fill="currentColor"/></svg>';
     if (el.btnPreviewVoice) {
-      el.btnPreviewVoice.innerHTML = `${playSvg} Nghe thử giọng`;
+      el.btnPreviewVoice.innerHTML = `${playSvg} <span>${escapeHtml(t('btnPreviewVoice'))}</span>`;
       el.btnPreviewVoice.disabled = false;
     }
     if (el.btnPreviewCloneLocal) {
-      el.btnPreviewCloneLocal.innerHTML = `${playSvg} Nghe thử Clone`;
+      el.btnPreviewCloneLocal.innerHTML = `${playSvg} <span>${escapeHtml(t('btnPreviewClone'))}</span>`;
       el.btnPreviewCloneLocal.disabled = false;
     }
     if (el.btnPreviewCloneApi) {
-      el.btnPreviewCloneApi.innerHTML = `${playSvg} Nghe thử API`;
+      el.btnPreviewCloneApi.innerHTML = `${playSvg} <span>${escapeHtml(t('btnPreviewApi'))}</span>`;
       el.btnPreviewCloneApi.disabled = false;
     }
   }
 
   async function runPreviewVoice(triggerBtn = null) {
     if (state.busy) {
-      showToast('Vui lòng chờ tác vụ hiện tại hoàn tất (hoặc bấm Dừng) trước khi nghe thử giọng.', 'info', 3500);
+      showToast(t('toastWaitBusy'), 'info', 3500);
       return;
     }
     const audio = el.voicePreviewAudio;
@@ -1302,14 +1355,14 @@
 
     const vm = state.dubbing.voiceMode || 'preset';
     if (vm !== 'preset' && !state.videoPath) {
-      showToast('Hãy mở một file video trước để trích mẫu giọng gốc cho chế độ Clone!', 'info', 4500);
+      showToast(t('toastOpenVideoForClone'), 'info', 4500);
       return;
     }
 
     if (el.btnPreviewVoice) el.btnPreviewVoice.disabled = true;
     if (el.btnPreviewCloneLocal) el.btnPreviewCloneLocal.disabled = true;
     if (el.btnPreviewCloneApi) el.btnPreviewCloneApi.disabled = true;
-    if (btn) btn.textContent = vm === 'clone_local' ? 'Đang clone thử (GPU)...' : 'Đang tạo giọng mẫu...';
+    if (btn) btn.textContent = vm === 'clone_local' ? t('btnCloningPreview') : t('btnGeneratingPreview');
 
     try {
       const sampleLine = state.entries.find((e) => e.vietnamese && e.vietnamese.length >= 12)?.vietnamese || '';
@@ -1331,7 +1384,7 @@
       await audio.play();
       if (btn) {
         btn.disabled = false;
-        btn.textContent = 'Đang phát (Bấm dừng)';
+        btn.textContent = t('btnPlayingPreview');
       }
       if (vm === 'clone_local') {
         state.engine = await api.getEngineStatus();
@@ -1386,6 +1439,20 @@
     el.btnExportVideo.disabled = state.busy || !canExportVideo();
   }
 
+  function refreshWatermarkStatusUI() {
+    if (!el.wmDetectStatus) return;
+    if (state.watermark.hasWatermark) {
+      el.wmDetectStatus.classList.add('wm-found');
+      el.wmDetectStatus.innerHTML = `<strong>${escapeHtml(t('wmFoundPrefix'))}</strong> — ${escapeHtml(state.watermark.detectReason || t('wmFoundFallback'))}`;
+    } else if (state.watermark.detectReason) {
+      el.wmDetectStatus.classList.remove('wm-found');
+      el.wmDetectStatus.textContent = state.watermark.detectReason;
+    } else {
+      el.wmDetectStatus.classList.remove('wm-found');
+      el.wmDetectStatus.textContent = t('wmStatusDefault');
+    }
+  }
+
   function applyWatermarkDetection(wmRes, { autoEnable = false } = {}) {
     if (!wmRes) return;
     state.watermark.hasWatermark = Boolean(wmRes.hasWatermark);
@@ -1395,49 +1462,44 @@
 
     if (wmRes.hasWatermark && wmRes.box) {
       state.watermark.roi = { ...wmRes.box };
-      if (el.wmDetectStatus) {
-        el.wmDetectStatus.classList.add('wm-found');
-        el.wmDetectStatus.innerHTML = `<strong>Đã phát hiện ✓</strong> — ${escapeHtml(wmRes.reason || 'Tìm thấy watermark cố định ở góc video.')}`;
-      }
       if (autoEnable && el.chkRemoveWatermark) {
         el.chkRemoveWatermark.checked = true;
       }
-    } else if (el.wmDetectStatus) {
-      el.wmDetectStatus.classList.remove('wm-found');
-      el.wmDetectStatus.textContent =
-        wmRes.reason || 'Không phát hiện watermark cố định ở 4 góc (bạn vẫn có thể bật & kéo khung thủ công hoặc gắn ZuuSub).';
+    } else if (!state.watermark.detectReason) {
+      state.watermark.detectReason = t('wmNotFoundFallback');
     }
-
+    refreshWatermarkStatusUI();
     syncWatermarkControls();
   }
 
   async function runScanWatermark() {
     if (!state.videoPath || state.busy) {
-      if (!state.videoPath) showToast('Hãy mở một file video trước khi quét Watermark.', 'info');
+      if (!state.videoPath) showToast(t('toastOpenVideoForWm'), 'info');
       return;
     }
-    const origHtml = el.btnScanWatermark.innerHTML;
+    const scanIcon =
+      '<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg>';
     el.btnScanWatermark.disabled = true;
-    el.btnScanWatermark.textContent = 'Đang quét 4 góc...';
+    el.btnScanWatermark.textContent = t('btnScanningWm');
     if (el.wmDetectStatus) {
       el.wmDetectStatus.classList.remove('wm-found');
-      el.wmDetectStatus.textContent = 'Đang phân tích 6 khung hình để tự nhận diện logo/watermark cố định...';
+      el.wmDetectStatus.textContent = t('wmScanningStatus');
     }
     try {
       const wmRes = await api.detectWatermark(state.videoPath);
       applyWatermarkDetection(wmRes, { autoEnable: true });
       if (wmRes?.hasWatermark) {
         persistWatermarkConfig();
-        showToast(`${wmRes.reason} Đã tự bật Xóa Watermark!`, 'ok', 4800);
+        showToast(t('toastWmDetected', { reason: wmRes.reason || '' }), 'ok', 4800);
       } else {
-        showToast('Không thấy watermark cố định ở 4 góc. Bạn có thể tự kéo khung hoặc bật gắn ZuuSub.', 'info', 4500);
+        showToast(t('toastWmNone'), 'info', 4500);
       }
     } catch (err) {
       const msg = cleanErrorMessage(err);
-      if (el.wmDetectStatus) el.wmDetectStatus.textContent = `Lỗi quét watermark: ${msg}`;
+      if (el.wmDetectStatus) el.wmDetectStatus.textContent = t('wmScanErr', { msg });
       showToast(msg, 'err', 6000);
     } finally {
-      el.btnScanWatermark.innerHTML = origHtml;
+      el.btnScanWatermark.innerHTML = `${scanIcon} <span data-i18n="btnScanWm">${escapeHtml(t('btnScanWm'))}</span>`;
       el.btnScanWatermark.disabled = state.busy;
     }
   }
@@ -1467,20 +1529,15 @@
     el.btnExportSrt.disabled = flag || state.entries.length === 0;
   }
 
-  const DEFAULT_ANALYZE_BTN_HTML =
-    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Phân tích &amp; Tạo Sub Tiếng Việt';
-
   async function runAnalyze() {
     if (!state.videoPath) {
-      showToast('Hãy chọn hoặc kéo thả một file video trước.', 'info');
+      showToast(t('toastPickVideoFirst'), 'info');
       return;
     }
     if (state.busy) return;
     if (!hasValidApiKey()) {
       const p = state.config?.provider;
-      const msg = p === 'groq'
-        ? 'Hãy dán Groq API Key miễn phí (tại console.groq.com/keys) hoặc chuyển sang Mode 1 Offline 100%!'
-        : 'Hãy dán Gemini API Key hoặc chuyển sang Mode 1 Offline 100% / Mode 2 Groq Free!';
+      const msg = p === 'groq' ? t('toastNeedGroqKey') : t('toastNeedGeminiKey');
       showToast(msg, 'info', 4800);
       openSettingsModal();
       return;
@@ -1488,19 +1545,19 @@
 
     hideAnalyzeError();
     setBusy(true);
-    el.btnAnalyze.textContent = 'Đang phân tích & dịch phụ đề...';
+    el.btnAnalyze.textContent = t('btnAnalyzing');
     el.analyzeProgress.classList.remove('hidden');
     el.analyzeProgressFill.style.width = '5%';
     el.analyzeProgressPct.textContent = '5%';
-    el.analyzeProgressText.textContent = 'Đang khởi động phân tích video...';
+    el.analyzeProgressText.textContent = t('rightProgressAnalyzing');
     el.analyzeProgress.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     el.exportDoneBanner.classList.add('hidden');
 
     if (state.entries.length === 0) {
       el.subtitleList.innerHTML = `
         <div class="empty-sub-state">
-          <p id="right-progress-title">Đang phân tích video...</p>
-          <span id="right-progress-sub">Vui lòng chờ AI tách lời thoại / đọc phụ đề và dịch sang ${getTargetLangLabel()}.</span>
+          <p id="right-progress-title">${escapeHtml(t('rightProgressAnalyzing'))}</p>
+          <span id="right-progress-sub">${escapeHtml(t('rightProgressSub', { lang: getTargetLangLabel() }))}</span>
         </div>`;
     }
 
@@ -1517,16 +1574,19 @@
       state.detection = result.detection;
       state.entries = result.entries || [];
 
-      const langShort = state.targetLang === 'en' ? 'Anh' : 'Việt';
       if (result.detection.mode === 'softsub') {
-        setDetectionBadge('softsub', `Softsub (${result.detection.language}) → Thay sub ${langShort}`);
+        setDetectionBadgeKey('softsub', 'detectSoftsub', {
+          lang: result.detection.language,
+          target: getTargetLangShort(),
+          _targetShort: true
+        });
         el.chkRemoveHardsub.checked = false;
       } else if (result.detection.mode === 'hardsub') {
-        setDetectionBadge('hardsub', `Phát hiện Hardsub (${result.detection.language})`);
+        setDetectionBadgeKey('hardsub', 'detectHardsub', { lang: result.detection.language });
         state.roi = result.detection.box || { x: 0.06, y: 0.78, w: 0.88, h: 0.16 };
         el.chkRemoveHardsub.checked = true;
       } else {
-        setDetectionBadge('audio', `Không có sub → Tách giọng (${result.detection.language})`);
+        setDetectionBadgeKey('audio', 'detectAudio', { lang: result.detection.language });
         el.chkRemoveHardsub.checked = false;
       }
 
@@ -1539,32 +1599,28 @@
 
       if (result.contextSummary || result.detection.reason || result.watermarkDetection?.hasWatermark) {
         const parts = [];
-        if (result.detection.reason) parts.push(`<strong>Nhận diện:</strong> ${escapeHtml(result.detection.reason)}`);
+        if (result.detection.reason) parts.push(`<strong>${escapeHtml(t('ctxDetection'))}</strong> ${escapeHtml(result.detection.reason)}`);
         if (result.watermarkDetection?.hasWatermark) {
-          parts.push(`<strong>Watermark:</strong> ${escapeHtml(result.watermarkDetection.reason)} (bật ở tab <em>Watermark</em> để xóa &amp; thay bằng ZuuSub)`);
+          parts.push(`<strong>${escapeHtml(t('ctxWatermark'))}</strong> ${escapeHtml(result.watermarkDetection.reason)} ${t('ctxWatermarkHint')}`);
         }
-        if (result.contextSummary) parts.push(`<strong>Ngữ cảnh dịch:</strong> ${escapeHtml(result.contextSummary)}`);
+        if (result.contextSummary) parts.push(`<strong>${escapeHtml(t('ctxTranslation'))}</strong> ${escapeHtml(result.contextSummary)}`);
         el.contextSummaryBox.innerHTML = parts.join('<br/>');
         el.contextSummaryBox.classList.remove('hidden');
       }
 
       const langLbl = getTargetLangLabel();
       if (state.dubbing.enabled && state.entries.length > 0) {
-        el.btnAnalyze.textContent = `Đang tạo giọng lồng tiếng ${langLbl}...`;
-        el.analyzeProgressText.textContent = `Đã dịch xong — đang tự động tạo giọng lồng tiếng ${langLbl} cho video...`;
+        el.btnAnalyze.textContent = t('btnGeneratingDub', { lang: langLbl });
+        el.analyzeProgressText.textContent = t('analyzeDubbingMsg', { lang: langLbl });
         await buildAndLoadDubTrack();
-        showToast(
-          `Đã tạo xong ${state.entries.length} câu thoại & giọng lồng tiếng ${langLbl}! Bấm Play trên video để nghe ngay hoặc bấm Xuất Video.`,
-          'ok',
-          6500
-        );
+        showToast(t('toastAnalyzeDoneDub', { n: state.entries.length, lang: langLbl }), 'ok', 6500);
       } else {
         refreshDubTrackStatusUI();
-        showToast(`Đã tạo ${state.entries.length} câu phụ đề ${langLbl}! Bạn có thể xem trước & chỉnh sửa rồi bấm Xuất Video.`, 'ok', 5500);
+        showToast(t('toastAnalyzeDoneSubs', { n: state.entries.length, lang: langLbl }), 'ok', 5500);
       }
     } catch (err) {
       const msg = cleanErrorMessage(err);
-      if (/Đã hủy/i.test(msg)) {
+      if (/Đã hủy|canceled|cancelled/i.test(msg)) {
         showToast(msg, 'info', 3500);
       } else {
         showAnalyzeError(msg);
@@ -1589,7 +1645,7 @@
     el.analyzeProgress.classList.remove('hidden');
     el.analyzeProgressFill.style.width = '15%';
     el.analyzeProgressPct.textContent = '15%';
-    el.analyzeProgressText.textContent = 'Đang dịch lại toàn bộ phụ đề theo ngữ cảnh mới...';
+    el.analyzeProgressText.textContent = t('retranslateProgress');
 
     try {
       const result = await api.retranslate({
@@ -1605,18 +1661,18 @@
       updateLiveSubtitleForTime(el.videoPlayer.currentTime);
 
       if (result.contextSummary) {
-        el.contextSummaryBox.innerHTML = `<strong>Ngữ cảnh mới:</strong> ${escapeHtml(result.contextSummary)}`;
+        el.contextSummaryBox.innerHTML = `<strong>${escapeHtml(t('ctxNew'))}</strong> ${escapeHtml(result.contextSummary)}`;
         el.contextSummaryBox.classList.remove('hidden');
       }
 
       const langLbl = getTargetLangLabel();
       if (state.dubbing.enabled && state.entries.length > 0) {
-        el.analyzeProgressText.textContent = `Đã dịch lại — đang tự cập nhật giọng lồng tiếng ${langLbl}...`;
+        el.analyzeProgressText.textContent = t('retranslateDubProgress', { lang: langLbl });
         await buildAndLoadDubTrack();
-        showToast(`Đã dịch lại ngữ cảnh & cập nhật giọng lồng tiếng ${langLbl}!`, 'ok', 5000);
+        showToast(t('toastRetranslateDoneDub', { lang: langLbl }), 'ok', 5000);
       } else {
         refreshDubTrackStatusUI();
-        showToast(`Đã cập nhật bản dịch ${langLbl} theo ngữ cảnh mới!`, 'ok');
+        showToast(t('toastRetranslateDone', { lang: langLbl }), 'ok');
       }
     } catch (err) {
       const msg = cleanErrorMessage(err);
@@ -1636,7 +1692,7 @@
     el.exportProgress.classList.remove('hidden');
     el.exportProgressFill.style.width = '2%';
     el.exportProgressPct.textContent = '2%';
-    el.exportProgressText.textContent = 'Đang chuẩn bị xuất video...';
+    el.exportProgressText.textContent = t('exportPreparing');
 
     try {
       const canReuseDub =
@@ -1673,12 +1729,12 @@
       }
 
       state.lastOutputPath = res.outputPath;
-      el.exportDoneText.textContent = `Xuất thành công: ${res.outputPath.split(/[\\/]/).pop()}`;
+      el.exportDoneText.textContent = t('exportDoneFile', { file: res.outputPath.split(/[\\/]/).pop() });
       el.exportDoneBanner.classList.remove('hidden');
       const doneMsg =
         state.entries.length === 0
-          ? 'Xuất video xử lý Watermark thành công!'
-          : `Xuất video ${getTargetLangLabel()} thành công!`;
+          ? t('toastExportWmDone')
+          : t('toastExportLangDone', { lang: getTargetLangLabel() });
       showToast(doneMsg, 'ok', 5000);
 
       // Refresh engine status in case LaMa was auto-downloaded during export
@@ -1686,7 +1742,7 @@
       refreshEngineUI();
     } catch (err) {
       const msg = cleanErrorMessage(err);
-      showToast(msg, /Đã hủy/i.test(msg) ? 'info' : 'err', 7000);
+      showToast(msg, /Đã hủy|canceled|cancelled/i.test(msg) ? 'info' : 'err', 7000);
     } finally {
       setBusy(false);
       setTimeout(() => el.exportProgress.classList.add('hidden'), 1200);
@@ -1767,7 +1823,7 @@
     state.engine = await api.getEngineStatus();
     refreshEngineUI();
     closeSettingsModal();
-    showToast('Đã lưu cài đặt AI & Voice Clone!', 'ok', 2500);
+    showToast(t('toastSettingsSaved'), 'ok', 2500);
   }
 
   // ==================================
@@ -1817,7 +1873,7 @@
       }
 
       if (!filePath) {
-        showToast('Không lấy được đường dẫn file video. Hãy thử dùng nút "Chọn video".', 'err');
+        showToast(t('toastDropPathFail'), 'err');
         return;
       }
 
@@ -1828,6 +1884,60 @@
   // ==================================
   // EVENT WIRING & BOOTSTRAP
   // ==================================
+
+  function applyUiLang(lang, { persist = false, notify = false } = {}) {
+    const next = lang === 'vi' ? 'vi' : 'en';
+    state.uiLang = next;
+    i18n.applyDom(next);
+
+    el.btnUiLangEn?.classList.toggle('active', next === 'en');
+    el.btnUiLangVi?.classList.toggle('active', next === 'vi');
+
+    // Sync Show / Hide labels on secret inputs according to their current masked/unmasked type
+    document.querySelectorAll('.toggle-secret').forEach((btn) => {
+      const input = $(btn.dataset.target);
+      if (input) {
+        btn.textContent = input.type === 'text' ? t('btnHide') : t('btnShow');
+      }
+    });
+
+    // Sync muted label on original audio slider
+    if (el.dubOrigVol && el.dubOrigVolVal) {
+      const pct = Number(el.dubOrigVol.value) || 0;
+      el.dubOrigVolVal.textContent = pct === 0 ? t('origVolMuted') : `${pct}%`;
+    }
+
+    refreshDetectionBadge();
+    refreshWatermarkStatusUI();
+    if (state.config) refreshTopBadges();
+    if (state.engine) refreshEngineUI();
+    syncTargetLangUI();
+    renderSubtitleList();
+    if (el.voicePreviewAudio && el.voicePreviewAudio.paused) {
+      resetPreviewVoiceButtons();
+    }
+
+    requestAnimationFrame(() => {
+      positionSegPill(el.uiLangSwitch, el.uiLangPill);
+      positionStudioTabPill();
+      positionGenderPill();
+      positionSegPill(el.targetLangSwitch, el.targetLangPill);
+      positionSegPill(el.voiceModeSwitch, el.voiceModePill);
+    });
+
+    try {
+      localStorage.setItem('ghsub-ui-lang', next);
+    } catch {
+      // ignore storage errors
+    }
+
+    if (persist) {
+      api.saveConfig({ uiLang: next }).catch(() => {});
+    }
+    if (notify) {
+      showToast(t(next === 'vi' ? 'toastUiVi' : 'toastUiEn'), 'ok', 2200);
+    }
+  }
 
   function applyTheme(theme) {
     const next = theme === 'light' ? 'light' : 'dark';
@@ -1909,11 +2019,19 @@
         positionGenderPill();
         positionSegPill(el.targetLangSwitch, el.targetLangPill);
         positionSegPill(el.voiceModeSwitch, el.voiceModePill);
+        positionSegPill(el.uiLangSwitch, el.uiLangPill);
       }).observe(el.studioTabsHeader);
     }
   }
 
   function bindEvents() {
+    el.btnUiLangEn?.addEventListener('click', () => {
+      if (state.uiLang !== 'en') applyUiLang('en', { persist: true, notify: true });
+    });
+    el.btnUiLangVi?.addEventListener('click', () => {
+      if (state.uiLang !== 'vi') applyUiLang('vi', { persist: true, notify: true });
+    });
+
     if (el.btnToggleTheme) {
       el.btnToggleTheme.addEventListener('click', () => {
         const cur = document.documentElement.getAttribute('data-theme') || 'dark';
@@ -1950,6 +2068,7 @@
       positionGenderPill();
       positionSegPill(el.targetLangSwitch, el.targetLangPill);
       positionSegPill(el.voiceModeSwitch, el.voiceModePill);
+      positionSegPill(el.uiLangSwitch, el.uiLangPill);
     });
 
     const handleCancelJob = async () => {
@@ -1957,7 +2076,7 @@
       if (el.btnCancelAnalyze) el.btnCancelAnalyze.disabled = true;
       if (el.btnCancelExport) el.btnCancelExport.disabled = true;
       await api.cancelJob();
-      showToast('Đang dừng tác vụ...', 'info', 2200);
+      showToast(t('toastStopping'), 'info', 2200);
     };
     el.btnCancelAnalyze?.addEventListener('click', handleCancelJob);
     el.btnCancelExport?.addEventListener('click', handleCancelJob);
@@ -1968,20 +2087,18 @@
       refreshTopBadges();
       if (!hasValidApiKey()) {
         showToast(
-          nextProvider === 'groq'
-            ? 'Đã chọn Groq Free — hãy dán API Key miễn phí từ console.groq.com/keys.'
-            : 'Đã chọn Gemini — hãy dán Gemini API Key trong Cài đặt AI.',
+          nextProvider === 'groq' ? t('toastNeedGroqSwitch') : t('toastNeedGeminiSwitch'),
           'info',
           4200
         );
         openSettingsModal();
       } else {
         const names = {
-          offline: 'Mode 1: Offline 100% (Miễn phí, không cần API Key)',
-          groq: 'Mode 2: Groq API Free',
-          gemini: 'Mode 3: Google Gemini API'
+          offline: t('providerNameOffline'),
+          groq: t('providerNameGroq'),
+          gemini: t('providerNameGemini')
         };
-        showToast(`Đã chuyển sang ${names[nextProvider]}`, 'ok', 2400);
+        showToast(t('toastSwitchedProvider', { name: names[nextProvider] }), 'ok', 2400);
       }
     });
 
@@ -1996,7 +2113,7 @@
         const input = $(btn.dataset.target);
         const showing = input.type === 'text';
         input.type = showing ? 'password' : 'text';
-        btn.textContent = showing ? 'Hiện' : 'Ẩn';
+        btn.textContent = showing ? t('btnShow') : t('btnHide');
       });
     });
 
@@ -2027,29 +2144,24 @@
         await api.downloadSeedVcModels();
         state.engine = await api.getEngineStatus();
         refreshEngineUI();
-        showToast('Đã tải xong bộ Model Seed-VC Local (RTX GPU)!', 'ok', 4500);
+        showToast(t('toastSeedvcDone'), 'ok', 4500);
       } catch (err) {
-        showToast(cleanErrorMessage(err) || 'Tải model Seed-VC thất bại.', 'err', 7000);
+        showToast(cleanErrorMessage(err) || t('toastSeedvcFail'), 'err', 7000);
         el.btnDownloadSeedvc.disabled = false;
       } finally {
         setTimeout(() => el.vcDownloadProgress.classList.add('hidden'), 1200);
       }
     });
 
-    // Target language toggle (Tiếng Việt / Tiếng Anh)
+    // Target language toggle (Vietnamese / English)
     const setTargetLang = async (lang) => {
       const next = lang === 'en' ? 'en' : 'vi';
       if (state.targetLang === next) return;
       state.targetLang = next;
       syncTargetLangUI();
+      renderSubtitleList();
       await api.saveConfig({ targetLang: next });
-      showToast(
-        next === 'en'
-          ? 'Đã chuyển ngôn ngữ đích sang Tiếng Anh (English Sub & Dub)'
-          : 'Đã chuyển ngôn ngữ đích sang Tiếng Việt (VietSub & Lồng tiếng)',
-        'ok',
-        2600
-      );
+      showToast(next === 'en' ? t('toastTargetEn') : t('toastTargetVi'), 'ok', 2600);
     };
     el.btnLangVi?.addEventListener('click', () => setTargetLang('vi'));
     el.btnLangEn?.addEventListener('click', () => setTargetLang('en'));
@@ -2065,7 +2177,7 @@
         state.engine = await api.getEngineStatus();
         refreshEngineUI();
         showToast(
-          state.engine?.ollama?.running ? 'Đã kết nối được Ollama trên máy!' : 'Chưa thấy Ollama đang chạy.',
+          state.engine?.ollama?.running ? t('toastOllamaOk') : t('toastOllamaNone'),
           state.engine?.ollama?.running ? 'ok' : 'info'
         );
       } finally {
@@ -2080,9 +2192,9 @@
         await api.downloadLamaModel();
         state.engine = await api.getEngineStatus();
         refreshEngineUI();
-        showToast('Đã tải xong model AI LaMa Inpainting!', 'ok');
+        showToast(t('toastLamaDone'), 'ok');
       } catch (err) {
-        showToast(err.message || 'Tải model LaMa thất bại.', 'err', 6000);
+        showToast(err.message || t('toastLamaFail'), 'err', 6000);
         el.btnDownloadLama.disabled = false;
       } finally {
         setTimeout(() => el.downloadProgress.classList.add('hidden'), 1200);
@@ -2288,7 +2400,7 @@
     el.dubOrigVol.addEventListener('input', () => {
       const pct = Number(el.dubOrigVol.value);
       state.dubbing.originalVolume = Number((pct / 100).toFixed(2));
-      el.dubOrigVolVal.textContent = pct === 0 ? 'Tắt hẳn (0%)' : `${pct}%`;
+      el.dubOrigVolVal.textContent = pct === 0 ? t('origVolMuted') : `${pct}%`;
       syncPreviewAudioVolume();
       persistDubbingConfig();
     });
@@ -2339,7 +2451,7 @@
         targetLang: state.targetLang
       });
       if (!res.canceled) {
-        showToast('Đã lưu file phụ đề .SRT!', 'ok');
+        showToast(t('toastSrtSaved'), 'ok');
       }
     });
 
@@ -2354,7 +2466,7 @@
         start: now,
         end: Number(Math.min(state.meta?.duration || now + 2.5, now + 2.5).toFixed(2)),
         original: '',
-        vietnamese: 'Câu phụ đề mới...',
+        vietnamese: t('newSubLinePlaceholder'),
         speaker: ''
       };
       state.entries.push(newEntry);
@@ -2419,7 +2531,7 @@
         if (ev.message) el.analyzeProgressText.textContent = ev.message;
         const rSub = $('right-progress-sub');
         const rTitle = $('right-progress-title');
-        if (rTitle) rTitle.textContent = `Đang xử lý (${pct}%)...`;
+        if (rTitle) rTitle.textContent = t('rightProgressPct', { pct });
         if (rSub && ev.message) rSub.textContent = ev.message;
       } else if (ev.channel === 'export') {
         el.exportProgress.classList.remove('hidden');
@@ -2503,10 +2615,13 @@
     el.dubPitchVal.textContent = `${state.dubbing.pitchOffset >= 0 ? '+' : ''}${state.dubbing.pitchOffset || 0}Hz`;
     const volPct = Math.round((state.dubbing.originalVolume ?? 0) * 100);
     el.dubOrigVol.value = volPct;
-    el.dubOrigVolVal.textContent = volPct === 0 ? 'Tắt hẳn (0%)' : `${volPct}%`;
+    el.dubOrigVolVal.textContent = volPct === 0 ? t('origVolMuted') : `${volPct}%`;
     el.dubAutoSync.checked = state.dubbing.autoSync !== false;
     el.dubBurnSubs.checked = state.dubbing.burnSubtitles !== false;
-    syncTargetLangUI();
+
+    // Apply UI language from config (strictly defaults to English 'en')
+    const initialUiLang = state.config.uiLang === 'vi' ? 'vi' : 'en';
+    applyUiLang(initialUiLang, { persist: false, notify: false });
     syncDubbingControls();
 
     if (state.config.watermark) {
@@ -2545,11 +2660,11 @@
 
   window.addEventListener('error', (ev) => {
     const msg = cleanErrorMessage(ev.error || ev.message);
-    showToast(`Lỗi giao diện: ${msg}`, 'err', 8000);
+    showToast(t('toastUiErr', { msg }), 'err', 8000);
   });
   window.addEventListener('unhandledrejection', (ev) => {
     const msg = cleanErrorMessage(ev.reason);
-    showToast(`Lỗi xử lý: ${msg}`, 'err', 8000);
+    showToast(t('toastRuntimeErr', { msg }), 'err', 8000);
   });
 
   init();

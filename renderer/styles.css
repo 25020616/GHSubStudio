@@ -321,6 +321,23 @@ body {
   gap: 7px;
 }
 
+.ui-lang-switch {
+  height: 36px;
+  align-items: center;
+  padding: 3px;
+}
+
+.ui-lang-switch .seg-btn {
+  padding: 4px 10px;
+  font-size: 11.4px;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 /* ================================
    BUTTONS (Signature Diagonal Sheen)
    ================================ */
@@ -567,6 +584,14 @@ body {
   line-height: 1.05;
   letter-spacing: -0.03em;
   color: #c2d8ff;
+}
+
+html[lang="en"] .hero-title em {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: 1.14em;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
 }
 
 :root:not([data-theme="dark"]) .hero-title em {
@@ -1744,6 +1769,13 @@ input[type="color"] {
   letter-spacing: -0.015em;
   margin-left: 0.14em;
   color: var(--accent);
+}
+
+html[lang="en"] .editor-header h2 em {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: 1.2em;
+  letter-spacing: -0.01em;
 }
 
 :root:not([data-theme="dark"]) .editor-header h2 em {

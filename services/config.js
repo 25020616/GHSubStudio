@@ -45,6 +45,9 @@ const DEFAULT_CONFIG = {
   elevenlabsApiKey: '',
   elevenlabsModel: 'eleven_multilingual_v2',
 
+  // Interface UI language: 'en' (English — default) | 'vi' (Tiếng Việt)
+  uiLang: 'en',
+
   // Target output language for subtitles & dubbing: 'vi' (Tiếng Việt) | 'en' (English)
   targetLang: 'vi',
 
@@ -153,6 +156,10 @@ function sanitizeConfig(cfg) {
   ];
   if (!cfg.geminiModel || deprecatedGemini.includes(cfg.geminiModel) || /^gemini-4/i.test(cfg.geminiModel)) {
     cfg.geminiModel = DEFAULT_CONFIG.geminiModel;
+    dirty = true;
+  }
+  if (!['en', 'vi'].includes(cfg.uiLang)) {
+    cfg.uiLang = 'en';
     dirty = true;
   }
   if (!['vi', 'en'].includes(cfg.targetLang)) {
